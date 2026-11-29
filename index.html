@@ -184,6 +184,14 @@
   .nutri-badge{font-size:12px;font-weight:700;border-radius:20px;padding:3px 10px;}
   .nutri-badge.ok{background:var(--exercise-light);color:var(--exercise-text);}
   .nutri-badge.bad{background:#FBE3D6;color:var(--danger);}
+  /* v3.13.66：营养达标行左划出现操作按钮 */
+  .swipe-wrap{position:relative;overflow:hidden;border-bottom:1px solid var(--border);}
+  .swipe-wrap:last-child{border-bottom:none;}
+  .swipe-wrap .nutri-row{border-bottom:none;position:relative;z-index:1;background:var(--card);transition:transform .2s ease;touch-action:pan-y;will-change:transform;}
+  .swipe-actions{position:absolute;top:0;right:0;bottom:0;display:flex;z-index:0;}
+  .swipe-actions button{border:none;min-width:72px;padding:0 10px;font:inherit;font-size:13px;font-weight:700;color:#fff;cursor:pointer;}
+  .swipe-actions .sw-edit{background:var(--sky-dark);}
+  .swipe-actions .sw-del{background:var(--danger);}
 
   /* ---- 奖惩兑换 ---- */
   .balance-card{background:linear-gradient(135deg,var(--sky),var(--sky-dark));border-radius:20px;padding:20px;margin-bottom:18px;text-align:center;color:#fff;}
@@ -624,6 +632,16 @@ zh: {
   quickMealBtn:'⚡ 快捷录入（直接填热量和营养）', quickMealTitle:'快捷录入', quickMealNameLabel:'名称（可不填）', quickMealNamePlaceholder:'例如：学校午餐',
   quickMealCalLabel:'热量 (kcal)', quickMealDefaultName:'快捷录入', quickMealFillToast:'请填写热量',
   quickMealHint:'直接记下这一顿的热量和营养，不换算数量。碳水、蛋白质、脂肪可以不填（按 0 算）。',
+  customFoodSelectAll:'全选', customFoodSelectedN:'已选 {{n}} 个', customFoodDeleteSelected:'删除所选 ({{n}})',
+  customFoodBulkConfirm:'确定删除所选的 {{n}} 个自定义食物？（不影响已经记录过的历史饮食）', customFoodBulkDeletedToast:'已删除 {{n}} 个自定义食物',
+  nutriSwipeStd:'改标准', nutriSwipeDel:'删除', nutriSwipeEditGoal:'编辑',
+  nutriSwipeHint:'左划某一行，可以修改这一项的达标标准或删除。',
+  nutriStdTitle:'修改达标标准', nutriStdInvalidToast:'请输入大于 0 的数',
+  nutriStdAutoHint:'默认值按目标热量 {{cal}} kcal 推算为 {{val}}g，目标热量改了会自动跟着变；在这里手动设置后就固定不变，点「恢复自动」可以重新跟着目标热量走。',
+  nutriStdNoCalHint:'还没有目标热量（需要先填身高体重，或设置目标热量），所以没有自动默认值，请手动填写。',
+  nutriStdFixedHint:'默认值是 {{val}}g，手动设置后以你填的为准。',
+  nutriStdReset:'恢复自动', nutriStdResetDefault:'恢复默认',
+  nutriItemDeletedToast:'已删除「{{name}}」，可在下面「已删除的项目」里恢复', nutriRestoreToast:'已恢复', nutriRemovedTitle:'已删除的项目（点一下恢复）',
   addCustomFood:'+ 自定义食物', addCustomExercise:'+ 自定义运动',
   foodNameLabel:'食物名称（不用带数量，比如写"西红柿"就行）', foodNamePlaceholder:'例如：西红柿', foodCaloriesLabel:'热量(kcal)',
   exerciseNameLabel:'运动名称', exerciseNamePlaceholder:'例如：轮滑', exerciseRateLabel:'每分钟消耗(kcal，估算)',
@@ -857,6 +875,16 @@ en: {
   quickMealBtn:'⚡ Quick entry (type calories & macros)', quickMealTitle:'Quick entry', quickMealNameLabel:'Name (optional)', quickMealNamePlaceholder:'e.g. School lunch',
   quickMealCalLabel:'Calories (kcal)', quickMealDefaultName:'Quick entry', quickMealFillToast:'Please enter the calories',
   quickMealHint:'Log this meal\'s calories and macros directly, no amount conversion. Carbs, protein and fat can be left blank (counted as 0).',
+  customFoodSelectAll:'Select all', customFoodSelectedN:'{{n}} selected', customFoodDeleteSelected:'Delete selected ({{n}})',
+  customFoodBulkConfirm:'Delete the {{n}} selected custom food(s)? (past meal logs are unaffected)', customFoodBulkDeletedToast:'Deleted {{n}} custom food(s)',
+  nutriSwipeStd:'Edit target', nutriSwipeDel:'Delete', nutriSwipeEditGoal:'Edit',
+  nutriSwipeHint:'Swipe a row left to edit its target or delete it.',
+  nutriStdTitle:'Edit target', nutriStdInvalidToast:'Please enter a number greater than 0',
+  nutriStdAutoHint:'The default is worked out from the target calories ({{cal}} kcal) as {{val}}g and follows any change to the target calories; once you set it here it stays fixed. Tap "Back to auto" to follow the target calories again.',
+  nutriStdNoCalHint:'There is no target calorie value yet (add height and weight, or set a target), so there is no automatic default. Please enter one.',
+  nutriStdFixedHint:'The default is {{val}}g; once you set a value here, yours is used.',
+  nutriStdReset:'Back to auto', nutriStdResetDefault:'Back to default',
+  nutriItemDeletedToast:'Deleted "{{name}}". You can restore it under "Deleted items" below', nutriRestoreToast:'Restored', nutriRemovedTitle:'Deleted items (tap to restore)',
   addCustomFood:'+ Custom food', addCustomExercise:'+ Custom exercise',
   foodNameLabel:"Food name (no need to include amount, e.g. just \"Tomato\")", foodNamePlaceholder:'e.g. Tomato', foodCaloriesLabel:'Calories (kcal)',
   exerciseNameLabel:'Exercise name', exerciseNamePlaceholder:'e.g. Roller skating', exerciseRateLabel:'kcal per minute (estimate)',
@@ -988,7 +1016,7 @@ function t(key, vars){
 }
 
 /* ---------------- 版本号（每次更新后手动+1，设置页显示，方便确认多设备是否已同步到最新版） ---------------- */
-var APP_VERSION = '3.13.65';
+var APP_VERSION = '3.13.66';
 var APP_BUILD_DATE = '2026-11-12';
 
 /* ---------------- 本地设备设置（不参与云同步：每台设备各自独立） ---------------- */
@@ -1571,6 +1599,17 @@ function defaultNutritionRules(){
     points: { calorie:3, carb:2, protein:3, fat:2, veg:3, fruit:2 }
   };
 }
+// v3.13.66：营养达标 6 个内置项都可以删除（删除＝从清单里移除、不再加分，可以恢复）。记在 nutritionRules.removed[key]
+var NUTRI_KEYS = ['calorie','carb','protein','fat','veg','fruit'];
+var NUTRI_META = {
+  calorie:{icon:'🔥', zh:'热量不超标', en:'Calories within limit'}, carb:{icon:'🍞', zh:'碳水不超标', en:'Carbs within limit'},
+  protein:{icon:'🍗', zh:'蛋白质达标', en:'Protein target met'}, fat:{icon:'🥑', zh:'脂肪不超标', en:'Fat within limit'},
+  veg:{icon:'🥦', zh:'蔬菜达标(g)', en:'Veggies target met (g)'}, fruit:{icon:'🍎', zh:'水果不超标(g)', en:'Fruit within limit (g)'}
+};
+function nutriRemoved(child, key){
+  var nr = child && child.nutritionRules;
+  return !!(nr && nr.removed && nr.removed[key]);
+}
 function nutritionTargets(child){
   var cal = calorieTarget(child);
   var macros = macroSuggestion(cal);
@@ -1599,12 +1638,12 @@ function nutritionChecklist(child, dateStr){
   var targets = nutritionTargets(child);
   var totals = todayNutritionTotals(child.id, dateStr);
   var items = [];
-  if(targets.calorie!=null) items.push({key:'calorie', icon:'🔥', name_zh:'热量不超标', name_en:'Calories within limit', ok: totals.calories <= targets.calorie, actual: totals.calories, target: targets.calorie, dir:'max'});
-  if(targets.carb!=null) items.push({key:'carb', icon:'🍞', name_zh:'碳水不超标', name_en:'Carbs within limit', ok: totals.carb <= targets.carb, actual: Math.round(totals.carb*10)/10, target: targets.carb, dir:'max'});
-  if(targets.protein!=null) items.push({key:'protein', icon:'🍗', name_zh:'蛋白质达标', name_en:'Protein target met', ok: totals.protein >= targets.protein, actual: Math.round(totals.protein*10)/10, target: targets.protein, dir:'min'});
-  if(targets.fat!=null) items.push({key:'fat', icon:'🥑', name_zh:'脂肪不超标', name_en:'Fat within limit', ok: totals.fat <= targets.fat, actual: Math.round(totals.fat*10)/10, target: targets.fat, dir:'max'});
-  items.push({key:'veg', icon:'🥦', name_zh:'蔬菜达标(g)', name_en:'Veggies target met (g)', ok: totals.veg >= targets.veg, actual: Math.round(totals.veg*10)/10, target: targets.veg, dir:'min'});
-  items.push({key:'fruit', icon:'🍎', name_zh:'水果不超标(g)', name_en:'Fruit within limit (g)', ok: totals.fruit <= targets.fruit, actual: Math.round(totals.fruit*10)/10, target: targets.fruit, dir:'max'});
+  if(targets.calorie!=null && !nutriRemoved(child,'calorie')) items.push({key:'calorie', icon:'🔥', name_zh:'热量不超标', name_en:'Calories within limit', ok: totals.calories <= targets.calorie, actual: totals.calories, target: targets.calorie, dir:'max'});
+  if(targets.carb!=null && !nutriRemoved(child,'carb')) items.push({key:'carb', icon:'🍞', name_zh:'碳水不超标', name_en:'Carbs within limit', ok: totals.carb <= targets.carb, actual: Math.round(totals.carb*10)/10, target: targets.carb, dir:'max'});
+  if(targets.protein!=null && !nutriRemoved(child,'protein')) items.push({key:'protein', icon:'🍗', name_zh:'蛋白质达标', name_en:'Protein target met', ok: totals.protein >= targets.protein, actual: Math.round(totals.protein*10)/10, target: targets.protein, dir:'min'});
+  if(targets.fat!=null && !nutriRemoved(child,'fat')) items.push({key:'fat', icon:'🥑', name_zh:'脂肪不超标', name_en:'Fat within limit', ok: totals.fat <= targets.fat, actual: Math.round(totals.fat*10)/10, target: targets.fat, dir:'max'});
+  if(!nutriRemoved(child,'veg')) items.push({key:'veg', icon:'🥦', name_zh:'蔬菜达标(g)', name_en:'Veggies target met (g)', ok: totals.veg >= targets.veg, actual: Math.round(totals.veg*10)/10, target: targets.veg, dir:'min'});
+  if(!nutriRemoved(child,'fruit')) items.push({key:'fruit', icon:'🍎', name_zh:'水果不超标(g)', name_en:'Fruit within limit (g)', ok: totals.fruit <= targets.fruit, actual: Math.round(totals.fruit*10)/10, target: targets.fruit, dir:'max'});
   // v3.13.52：家长自己指定的食物目标（比如牛奶至少 500g、鸡蛋至少 2 个、糖最多 20g）。
   // 按三餐里选的那种食物（refId）累计当天吃的量，单位跟食物本身一致（克/个）。
   var nrf = child.nutritionRules || defaultNutritionRules();
@@ -2791,7 +2830,6 @@ var customFoodCategoryDraft = 'other'; // 自定义食物表单：当前选中�
 var customFoodUnitDraft = 'g'; // 自定义食物表单：计量单位（g=按克重 / count=按个数）
 var editingCustomFoodId = null; // 自定义食物表单：正在编辑哪一条（null=新增）
 var showManageCustomFoods = false; // 是否展开"管理自定义食物"列表
-var confirmDeleteCustomFoodId = null; // 待二次确认删除的自定义食物 id
 var mealFoodSearch = ''; // 三餐食物库：搜索关键词
 var mealFoodShowAll = false; // 三餐食物库：搜到结果/展开浏览时，是否展开显示全部（默认只显示最常吃的前8个）
 var mealFoodListExpanded = false; // 没有搜索时，下面的"已有食物"浏览列表默认整个折叠，点了才展开
@@ -2800,6 +2838,9 @@ var showMealsCalendar = true; // 三餐月历默认展开
 var mealsViewTab = 'breakfast'; // 三餐月历下方：当前查看选中日期的哪一餐
 var editingMealLogId = null; // 正在修改哪一条已记录的三餐（点已有记录进来编辑；null=新增）
 // v3.13.65：三餐「快捷录入」浮窗（直接填热量和三大营养素，不选食物、不换算数量）；quickMealDraft.logId 有值时是修改已有的快捷记录
+var customFoodSelected = {}; // v3.13.66：管理自定义食物列表里勾选了哪些（id→true）
+var confirmBulkDeleteCustomFoods = false; // 点了"删除所选"之后的二次确认
+var nutriStdEdit = null; // v3.13.66：正在修改哪一项营养达标标准 {childId, key}
 var showQuickMeal = false;
 var quickMealDraft = null; // {logId, name, cal, carb, protein, fat}
 var exerciseSearch = ''; // 运动库：搜索关键词
@@ -3256,15 +3297,38 @@ function renderNutritionCard(c, parentMode){
     var nm = (state.lang==='en') ? it.name_en : it.name_zh;
     var unit = it.isFood ? (it.unit==='g' ? 'g' : t('unitCount')) : ((it.key==='veg'||it.key==='fruit') ? '' : (it.key==='calorie'?'':'g'));
     var onlyShow = (it.isFood && it.goal.mode !== 'points') ? ' <span style="font-size:11px;color:var(--muted);">'+t('foodGoalDisplayOnly')+'</span>' : '';
-    return '<div class="nutri-row"><div class="nutri-left"><span>'+it.icon+'</span><span>'+esc(nm)+onlyShow+'</span></div>'+
+    var rowHtml = '<div class="nutri-row"><div class="nutri-left"><span>'+it.icon+'</span><span>'+esc(nm)+onlyShow+'</span></div>'+
       '<div style="display:flex;align-items:center;gap:8px;"><span class="nutri-actual">'+it.actual+unit+' / '+(it.dir==='min'?'≥':'≤')+it.target+unit+'</span>'+
       '<span class="nutri-badge '+(it.ok?'ok':'bad')+'">'+(it.ok?t('metLabel'):t('notMetLabel'))+'</span></div></div>';
+    if(!parentMode) return rowHtml;
+    // v3.13.66：家长端每一行左划出现操作：内置项「改标准 / 删除」（热量的标准就是目标热量，只有「删除」），食物目标「编辑」（编辑页里能删除）
+    var acts, w;
+    if(it.isFood){
+      acts = '<button type="button" class="sw-edit" data-act="edit-food-goal" data-id="'+c.id+'" data-value="'+it.goal.id+'">'+t('nutriSwipeEditGoal')+'</button>'; w = 72;
+    } else if(it.key === 'calorie'){
+      acts = '<button type="button" class="sw-del" data-act="delete-nutri-item" data-id="'+c.id+'" data-value="calorie">'+t('nutriSwipeDel')+'</button>'; w = 72;
+    } else {
+      acts = '<button type="button" class="sw-edit" data-act="open-nutri-std" data-id="'+c.id+'" data-value="'+it.key+'">'+t('nutriSwipeStd')+'</button>'+
+             '<button type="button" class="sw-del" data-act="delete-nutri-item" data-id="'+c.id+'" data-value="'+it.key+'">'+t('nutriSwipeDel')+'</button>'; w = 144;
+    }
+    return '<div class="swipe-wrap" data-w="'+w+'"><div class="swipe-actions">'+acts+'</div>'+rowHtml+'</div>';
   }).join('');
   html += '<div style="margin-top:8px;">'+rows+'</div>';
+  if(parentMode){
+    html += '<div style="font-size:12px;color:var(--muted);margin-top:6px;">'+t('nutriSwipeHint')+'</div>';
+    var removedKeys = NUTRI_KEYS.filter(function(k){ return nutriRemoved(c, k); });
+    if(removedKeys.length){
+      html += '<div style="margin-top:12px;font-size:13px;font-weight:700;">'+t('nutriRemovedTitle')+'</div>'+
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;">'+removedKeys.map(function(k){
+          return '<button type="button" class="btn-ghost tap" style="width:auto;padding:6px 12px;min-height:auto;font-size:13px;" data-act="restore-nutri-item" data-id="'+c.id+'" data-value="'+k+'">↩ '+NUTRI_META[k].icon+' '+esc(state.lang==='en' ? NUTRI_META[k].en : NUTRI_META[k].zh)+'</button>';
+        }).join('')+'</div>';
+    }
+  }
+  if(parentMode && nutriStdEdit && nutriStdEdit.childId === c.id) html += renderNutriStdPicker(c, nutriStdEdit.key);
 
   html += '<div style="font-size:12px;color:var(--muted);margin-top:8px;">'+t(nutritionAutoEnabled() ? 'nutritionAutoHint' : 'nutritionManualHint')+'</div>';
 
-  if(items.filter(function(it){ return !it.isFood; }).length < 6){
+  if(items.filter(function(it){ return !it.isFood; }).length < NUTRI_KEYS.filter(function(k){ return !nutriRemoved(c,k); }).length){
     html += '<div style="font-size:12px;color:var(--muted);margin-top:8px;">'+t('needHeightWeightForNutritionHint')+'</div>';
   }
 
@@ -3286,14 +3350,19 @@ function renderNutritionCard(c, parentMode){
       var tgtInput = function(op, id, val, ph){
         return '<span class="nutri-op">'+op+'</span><input type="number" id="'+id+'" value="'+val+'" placeholder="'+(ph!=null?ph:'')+'"><span class="nutri-unit">g</span>';
       };
+      var setRowsHtml = '';
+      var rowDefs = [
+        ['calorie','🔥','calorieRulePoints','<span style="font-size:12px;color:var(--muted);">'+t('nutriAutoLabel')+'</span>','mNutriPtsCalorie'],
+        ['carb','🍞','carbRulePoints',tgtInput('≤','mNutriCarbMax',(nr.carbMaxOverride||''),sugg.carb),'mNutriPtsCarb'],
+        ['protein','🍗','proteinRulePoints',tgtInput('≥','mNutriProteinMin',(nr.proteinMinOverride||''),sugg.protein),'mNutriPtsProtein'],
+        ['fat','🥑','fatRulePoints',tgtInput('≤','mNutriFatMax',(nr.fatMaxOverride||''),sugg.fat),'mNutriPtsFat'],
+        ['veg','🥦','vegRulePoints',tgtInput('≥','mNutriVegTarget',nutritionTargets(c).veg),'mNutriPtsVeg'],
+        ['fruit','🍎','fruitRulePoints',tgtInput('≤','mNutriFruitTarget',nutritionTargets(c).fruit),'mNutriPtsFruit']
+      ];
+      rowDefs.forEach(function(r){ if(!nutriRemoved(c, r[0])) setRowsHtml += setRow(r[1], r[2], r[3], r[4], nr.points[r[0]]); });
       html += '<div class="inline-form" style="margin-top:12px;">'+
         '<div class="nutri-set-head"><span>'+t('nutriColItem')+'</span><span>'+t('nutriColTarget')+'</span><span>'+t('nutriColPoints')+'</span></div>'+
-        setRow('🔥','calorieRulePoints','<span style="font-size:12px;color:var(--muted);">'+t('nutriAutoLabel')+'</span>','mNutriPtsCalorie',nr.points.calorie)+
-        setRow('🍞','carbRulePoints',tgtInput('≤','mNutriCarbMax',(nr.carbMaxOverride||''),sugg.carb),'mNutriPtsCarb',nr.points.carb)+
-        setRow('🍗','proteinRulePoints',tgtInput('≥','mNutriProteinMin',(nr.proteinMinOverride||''),sugg.protein),'mNutriPtsProtein',nr.points.protein)+
-        setRow('🥑','fatRulePoints',tgtInput('≤','mNutriFatMax',(nr.fatMaxOverride||''),sugg.fat),'mNutriPtsFat',nr.points.fat)+
-        setRow('🥦','vegRulePoints',tgtInput('≥','mNutriVegTarget',nutritionTargets(c).veg),'mNutriPtsVeg',nr.points.veg)+
-        setRow('🍎','fruitRulePoints',tgtInput('≤','mNutriFruitTarget',nutritionTargets(c).fruit),'mNutriPtsFruit',nr.points.fruit)+
+        setRowsHtml+
         '<div style="font-size:12px;color:var(--muted);margin:8px 0 10px;line-height:1.5;">'+t('nutriSettingsRowHint')+'</div>'+
         '<div style="display:flex;gap:10px;"><button class="btn-ghost tap" data-act="cancel-nutrition-settings">'+t('cancel')+'</button>'+
         '<button class="btn-primary tap" data-act="save-nutrition-settings" data-id="'+c.id+'">'+t('save')+'</button></div>'+
@@ -3371,24 +3440,68 @@ function renderFoodChipList(c){
   return html;
 }
 
+// v3.13.66：管理自定义食物——每项前面勾选，可以全选、删除所选（删除前二次确认）；单个删除＝只勾这一个
 function renderManageCustomFoodsList(){
   var list = data.customFoods || [];
   if(!list.length) return '';
+  var selCount = list.filter(function(f){ return customFoodSelected[f.id]; }).length;
+  var allSel = selCount === list.length;
+  var head = '<div class="behavior-row" style="gap:10px;">'+
+    '<label style="display:flex;align-items:center;gap:8px;flex:1;font-weight:700;font-size:14px;">'+
+      '<input type="checkbox" data-act="toggle-custom-food-select-all" '+(allSel ? 'checked' : '')+' style="width:20px;height:20px;"> '+t('customFoodSelectAll')+
+      ' <span class="cat-tag">'+t('customFoodSelectedN', {n: selCount})+'</span></label>'+
+    '<button type="button" class="btn-ghost tap" style="width:auto;padding:8px 12px;min-height:auto;color:var(--danger);" data-act="ask-bulk-delete-custom-foods" '+(selCount ? '' : 'disabled')+'>'+t('customFoodDeleteSelected', {n: selCount})+'</button>'+
+  '</div>';
+  var confirmRow = '';
+  if(confirmBulkDeleteCustomFoods && selCount){
+    confirmRow = '<div class="behavior-row"><div class="name" style="color:var(--danger);font-size:14px;">'+t('customFoodBulkConfirm', {n: selCount})+'</div>'+
+      '<button type="button" class="btn-ghost tap" style="width:auto;padding:8px 12px;min-height:auto;" data-act="cancel-bulk-delete-custom-foods">'+t('reallyThink')+'</button>'+
+      '<button type="button" class="small-icon-btn" style="color:var(--danger);" data-act="confirm-bulk-delete-custom-foods">✓</button></div>';
+  }
   var rows = list.map(function(f){
-    if(confirmDeleteCustomFoodId === f.id){
-      return '<div class="behavior-row"><div class="name" style="color:var(--danger);font-size:14px;">'+t('deleteCustomFoodConfirm',{name:esc(f.name)})+'</div>'+
-        '<button class="btn-ghost tap" style="width:auto;padding:8px 12px;min-height:auto;" data-act="cancel-delete-custom-food">'+t('reallyThink')+'</button>'+
-        '<button class="small-icon-btn" style="color:var(--danger);" data-act="confirm-delete-custom-food" data-id="'+f.id+'">✓</button></div>';
-    }
     var unitLabel = f.unit==='g' ? t('unitGrams') : t('unitCount');
     return '<div class="behavior-row">'+
+      '<input type="checkbox" data-act="toggle-custom-food-select" data-id="'+f.id+'" '+(customFoodSelected[f.id] ? 'checked' : '')+' style="width:20px;height:20px;flex:none;">'+
       '<span style="font-size:22px;">'+esc(f.icon||'🍽️')+'</span>'+
       '<div class="name">'+esc(f.name)+' <span class="cat-tag">'+esc(f.baseAmountDisplay||fmtQtyStr(f.baseAmount))+unitLabel+' · '+f.calories+'kcal</span></div>'+
       '<button class="small-icon-btn" data-act="edit-custom-food" data-id="'+f.id+'">✏️</button>'+
-      '<button class="small-icon-btn" data-act="ask-delete-custom-food" data-id="'+f.id+'">🗑</button>'+
     '</div>';
   }).join('');
-  return '<div style="margin-bottom:14px;">'+rows+'</div>';
+  return '<div style="margin-bottom:14px;">'+head+confirmRow+rows+'</div>';
+}
+
+// v3.13.66：营养达标「改标准」浮窗：输入框预填当前实际生效的值；碳水/蛋白质/脂肪默认跟着目标热量算，手动设置后固定
+function renderNutriStdPicker(child, key){
+  var targets = nutritionTargets(child);
+  var nr = child.nutritionRules || defaultNutritionRules();
+  var meta = NUTRI_META[key];
+  if(!meta) return '';
+  var isMacro = (key === 'carb' || key === 'protein' || key === 'fat');
+  var op = (key === 'protein' || key === 'veg') ? '≥' : '≤';
+  var hint, resetLabel;
+  if(isMacro){
+    var sugg = macroSuggestion(calorieTarget(child)) || {};
+    hint = sugg[key] != null ? t('nutriStdAutoHint', {cal: calorieTarget(child), val: sugg[key]}) : t('nutriStdNoCalHint');
+    resetLabel = t('nutriStdReset');
+  } else {
+    var def = key === 'veg' ? 300 : 200;
+    hint = t('nutriStdFixedHint', {val: def});
+    resetLabel = t('nutriStdResetDefault') + ' (' + def + 'g)';
+  }
+  return '<div class="range-picker-overlay" id="nutriStdOverlay">'+
+    '<div class="range-picker">'+
+      '<button type="button" class="range-picker-close tap" data-act="close-nutri-std">×</button>'+
+      '<div class="range-picker-title">'+meta.icon+' '+esc(state.lang==='en' ? meta.en : meta.zh)+'</div>'+
+      '<div style="text-align:center;font-size:13px;color:var(--muted);margin-bottom:8px;">'+t('nutriStdTitle')+'</div>'+
+      '<div class="range-picker-numrow"><span class="range-picker-sign">'+op+'</span>'+
+        '<input type="text" inputmode="decimal" data-decimal1="1" class="range-picker-num" id="mNutriStdVal" value="'+(targets[key] != null ? targets[key] : '')+'" autocomplete="off"><span class="range-picker-sign" style="font-size:18px;">g</span></div>'+
+      '<div style="font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.5;">'+hint+'</div>'+
+      '<div style="display:flex;gap:10px;">'+
+        '<button type="button" class="btn-ghost tap" data-act="reset-nutri-std">'+resetLabel+'</button>'+
+        '<button type="button" class="btn-primary tap" data-act="save-nutri-std">'+t('save')+'</button>'+
+      '</div>'+
+    '</div>'+
+  '</div>';
 }
 
 // v3.13.65：快捷录入浮窗（样式和"输入数量"浮窗一致）：餐次 + 名称（可不填）+ 热量 + 碳水/蛋白质/脂肪
@@ -4741,6 +4854,55 @@ function bindEvents(){
       if(exerciseFocusedFor !== selectedExerciseRefId){ exerciseFocusedFor = selectedExerciseRefId; try{ exDurInput.focus(); }catch(e){} }
     }
   }
+  var nsOverlay = document.getElementById('nutriStdOverlay');
+  if(nsOverlay){
+    nsOverlay.addEventListener('click', function(e){
+      if(e.target === nsOverlay){ nutriStdEdit = null; render(); }
+    });
+  }
+  // v3.13.66：营养达标行左划露出操作按钮（只在家长端的行上有 .swipe-wrap）；同一时间只展开一行
+  (function(){
+    var wraps = document.querySelectorAll('.swipe-wrap');
+    function setOpen(w, open){
+      var content = w.querySelector('.nutri-row');
+      var W = parseInt(w.getAttribute('data-w'), 10) || 72;
+      w.classList.toggle('open', open);
+      if(content) content.style.transform = open ? 'translateX(' + (-W) + 'px)' : '';
+    }
+    wraps.forEach(function(wrap){
+      var content = wrap.querySelector('.nutri-row');
+      var W = parseInt(wrap.getAttribute('data-w'), 10) || 72;
+      var sx = null, sy = null, base = 0, curX = 0, decided = false, dragging = false;
+      wrap.addEventListener('touchstart', function(e){
+        if(e.touches.length !== 1){ sx = null; return; }
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+        base = wrap.classList.contains('open') ? -W : 0; curX = base; decided = false; dragging = false;
+        wraps.forEach(function(w){ if(w !== wrap) setOpen(w, false); });
+      }, {passive:true});
+      wrap.addEventListener('touchmove', function(e){
+        if(sx === null) return;
+        var dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+        if(!decided){
+          if(Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+          decided = true; dragging = Math.abs(dx) > Math.abs(dy);
+          if(dragging && content) content.style.transition = 'none';
+        }
+        if(!dragging) return;
+        curX = Math.max(-W, Math.min(0, base + dx));
+        if(content) content.style.transform = 'translateX(' + curX + 'px)';
+      }, {passive:true});
+      var endTouch = function(){
+        if(sx === null) return;
+        if(content) content.style.transition = '';
+        if(dragging) setOpen(wrap, curX < -W / 2);
+        sx = null; dragging = false;
+      };
+      wrap.addEventListener('touchend', endTouch);
+      wrap.addEventListener('touchcancel', endTouch);
+      // 展开着的时候点一下这一行，收起来
+      if(content) content.addEventListener('click', function(){ if(wrap.classList.contains('open')) setOpen(wrap, false); });
+    });
+  })();
   var qmOverlay = document.getElementById('quickMealOverlay');
   if(qmOverlay){
     qmOverlay.addEventListener('click', function(e){
@@ -5320,7 +5482,7 @@ function handleAction(act, id, value, el){
   else if(act==='cancel-custom-food'){ showCustomFoodForm=false; editingCustomFoodId=null; render(); }
   else if(act==='draft-custom-food-category'){ customFoodCategoryDraft = value; render(); }
   else if(act==='draft-custom-food-unit'){ customFoodUnitDraft = value; render(); }
-  else if(act==='toggle-manage-custom-foods'){ showManageCustomFoods = !showManageCustomFoods; confirmDeleteCustomFoodId=null; render(); }
+  else if(act==='toggle-manage-custom-foods'){ showManageCustomFoods = !showManageCustomFoods; customFoodSelected = {}; confirmBulkDeleteCustomFoods = false; render(); }
   else if(act==='edit-custom-food'){
     var foodToEdit = (data.customFoods||[]).find(function(f){ return f.id===id; });
     if(!foodToEdit) return;
@@ -5331,12 +5493,27 @@ function handleAction(act, id, value, el){
     showManageCustomFoods = false;
     render();
   }
-  else if(act==='ask-delete-custom-food'){ confirmDeleteCustomFoodId = id; render(); }
-  else if(act==='cancel-delete-custom-food'){ confirmDeleteCustomFoodId = null; render(); }
-  else if(act==='confirm-delete-custom-food'){
-    persistDelete('customFoods', id);
-    if(selectedFoodRefId === 'custom:'+id) selectedFoodRefId = null;
-    confirmDeleteCustomFoodId = null;
+  else if(act==='toggle-custom-food-select'){
+    if(customFoodSelected[id]) delete customFoodSelected[id]; else customFoodSelected[id] = true;
+    confirmBulkDeleteCustomFoods = false; render();
+  }
+  else if(act==='toggle-custom-food-select-all'){
+    var allFoods = data.customFoods || [];
+    var everySel = allFoods.length > 0 && allFoods.every(function(f){ return customFoodSelected[f.id]; });
+    customFoodSelected = {};
+    if(!everySel) allFoods.forEach(function(f){ customFoodSelected[f.id] = true; });
+    confirmBulkDeleteCustomFoods = false; render();
+  }
+  else if(act==='ask-bulk-delete-custom-foods'){ confirmBulkDeleteCustomFoods = true; render(); }
+  else if(act==='cancel-bulk-delete-custom-foods'){ confirmBulkDeleteCustomFoods = false; render(); }
+  else if(act==='confirm-bulk-delete-custom-foods'){
+    var delIds = Object.keys(customFoodSelected).filter(function(fid){ return (data.customFoods||[]).some(function(f){ return f.id === fid; }); });
+    delIds.forEach(function(fid){
+      persistDelete('customFoods', fid);
+      if(selectedFoodRefId === 'custom:'+fid) selectedFoodRefId = null;
+    });
+    customFoodSelected = {}; confirmBulkDeleteCustomFoods = false;
+    if(delIds.length) toast(t('customFoodBulkDeletedToast', {n: delIds.length}));
     render();
   }
   else if(act==='save-custom-food'){
@@ -5406,32 +5583,64 @@ function handleAction(act, id, value, el){
     var c = data.children.find(function(x){return x.id===id;});
     if(c){
       var nr = c.nutritionRules || defaultNutritionRules();
-      var carbV = parseFloat(document.getElementById('mNutriCarbMax').value);
-      var proteinV = parseFloat(document.getElementById('mNutriProteinMin').value);
-      var fatV = parseFloat(document.getElementById('mNutriFatMax').value);
-      var vegV = parseFloat(document.getElementById('mNutriVegTarget').value);
-      var fruitV = parseFloat(document.getElementById('mNutriFruitTarget').value);
-      nr.carbMaxOverride = (carbV && carbV>0) ? carbV : null;
-      nr.proteinMinOverride = (proteinV && proteinV>0) ? proteinV : null;
-      nr.fatMaxOverride = (fatV && fatV>0) ? fatV : null;
-      nr.vegGramsTarget = (vegV && vegV>=0) ? vegV : nutritionTargets(c).veg;
-      nr.fruitGramsTarget = (fruitV && fruitV>=0) ? fruitV : nutritionTargets(c).fruit;
+      // v3.13.66：已删除的项目在面板里没有输入框，缺哪个就不动哪个
+      var elv = function(id){ var el = document.getElementById(id); return el ? el.value : null; };
+      if(elv('mNutriCarbMax') !== null){ var carbV = parseFloat(elv('mNutriCarbMax')); nr.carbMaxOverride = (carbV && carbV>0) ? carbV : null; }
+      if(elv('mNutriProteinMin') !== null){ var proteinV = parseFloat(elv('mNutriProteinMin')); nr.proteinMinOverride = (proteinV && proteinV>0) ? proteinV : null; }
+      if(elv('mNutriFatMax') !== null){ var fatV = parseFloat(elv('mNutriFatMax')); nr.fatMaxOverride = (fatV && fatV>0) ? fatV : null; }
+      if(elv('mNutriVegTarget') !== null){ var vegV = parseFloat(elv('mNutriVegTarget')); nr.vegGramsTarget = (vegV && vegV>=0) ? vegV : nutritionTargets(c).veg; }
+      if(elv('mNutriFruitTarget') !== null){ var fruitV = parseFloat(elv('mNutriFruitTarget')); nr.fruitGramsTarget = (fruitV && fruitV>=0) ? fruitV : nutritionTargets(c).fruit; }
       delete nr.vegServingsTarget; delete nr.fruitServingsTarget;
       // 分值现在是"达标才加分"，不接受负数：万一手动输入了负数，存的时候按 0（不参与加分）处理
       var clampPts = function(v){ v = parseFloat(v) || 0; return v > 0 ? v : 0; };
-      nr.points = {
-        calorie: clampPts(document.getElementById('mNutriPtsCalorie').value),
-        carb: clampPts(document.getElementById('mNutriPtsCarb').value),
-        protein: clampPts(document.getElementById('mNutriPtsProtein').value),
-        fat: clampPts(document.getElementById('mNutriPtsFat').value),
-        veg: clampPts(document.getElementById('mNutriPtsVeg').value),
-        fruit: clampPts(document.getElementById('mNutriPtsFruit').value)
-      };
+      nr.points = Object.assign({}, nr.points);
+      [['mNutriPtsCalorie','calorie'],['mNutriPtsCarb','carb'],['mNutriPtsProtein','protein'],['mNutriPtsFat','fat'],['mNutriPtsVeg','veg'],['mNutriPtsFruit','fruit']].forEach(function(x){
+        var v = elv(x[0]); if(v !== null) nr.points[x[1]] = clampPts(v);
+      });
       c.nutritionRules = nr;
       persistEntity('children', c);
     }
     showNutritionSettings = false;
     toast(t('targetSavedToast'));
+    render();
+  }
+  else if(act==='open-nutri-std'){ nutriStdEdit = {childId: id, key: value}; render(); }
+  else if(act==='close-nutri-std'){ nutriStdEdit = null; render(); }
+  else if(act==='save-nutri-std' || act==='reset-nutri-std'){
+    var nsc = nutriStdEdit ? childById(nutriStdEdit.childId) : null;
+    var nsKey = nutriStdEdit ? nutriStdEdit.key : null;
+    var nsField = {carb:'carbMaxOverride', protein:'proteinMinOverride', fat:'fatMaxOverride', veg:'vegGramsTarget', fruit:'fruitGramsTarget'}[nsKey];
+    if(!nsc || !nsField) return;
+    var nsNr = nsc.nutritionRules || defaultNutritionRules();
+    if(act === 'reset-nutri-std'){
+      // 碳水/蛋白质/脂肪：清掉手动值，重新跟着目标热量算；蔬菜/水果：回到默认值
+      nsNr[nsField] = (nsKey === 'veg') ? 300 : (nsKey === 'fruit' ? 200 : null);
+    } else {
+      var nsEl = document.getElementById('mNutriStdVal');
+      var nsV = parseQuickNum(nsEl ? nsEl.value : '', 1);
+      if(isNaN(nsV) || nsV <= 0){ toast(t('nutriStdInvalidToast')); return; }
+      nsNr[nsField] = nsV;
+    }
+    nsc.nutritionRules = nsNr;
+    persistEntity('children', nsc);
+    nutriStdEdit = null;
+    toast(t('targetSavedToast'));
+    render();
+  }
+  else if(act==='delete-nutri-item' || act==='restore-nutri-item'){
+    var ndc = childById(id);
+    if(!ndc || NUTRI_KEYS.indexOf(value) < 0) return;
+    var ndNr = ndc.nutritionRules || defaultNutritionRules();
+    ndNr.removed = Object.assign({}, ndNr.removed || {});
+    if(act === 'delete-nutri-item'){
+      ndNr.removed[value] = true;
+      toast(t('nutriItemDeletedToast', {name: state.lang==='en' ? NUTRI_META[value].en : NUTRI_META[value].zh}));
+    } else {
+      delete ndNr.removed[value];
+      toast(t('nutriRestoreToast'));
+    }
+    ndc.nutritionRules = ndNr;
+    persistEntity('children', ndc);
     render();
   }
   else if(act==='open-add-food-goal'){
