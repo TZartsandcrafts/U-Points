@@ -1016,7 +1016,7 @@ function t(key, vars){
 }
 
 /* ---------------- 版本号（每次更新后手动+1，设置页显示，方便确认多设备是否已同步到最新版） ---------------- */
-var APP_VERSION = '3.13.66';
+var APP_VERSION = '3.13.67';
 var APP_BUILD_DATE = '2026-11-12';
 
 /* ---------------- 本地设备设置（不参与云同步：每台设备各自独立） ---------------- */
@@ -4111,7 +4111,7 @@ function renderJoinRoom(){
   '<div style="color:var(--muted);font-size:15px;margin-bottom:22px;line-height:1.6;">'+t('joinRoomDesc')+'</div>'+
   '<div class="field"><input id="joinRoomInput" value="'+esc(joinRoomDraft)+'" placeholder="'+t('roomCodePlaceholder')+'" style="text-align:center;font-family:var(--font-display);font-weight:800;font-size:20px;letter-spacing:3px;text-transform:uppercase;"></div>'+
   '<div style="display:flex;gap:10px;margin-top:8px;">'+
-    '<button class="btn-ghost tap" style="flex:0 0 96px;" data-act="go-welcome">← '+t('back')+'</button>'+
+    '<button class="btn-ghost tap" style="flex:0 0 96px;" data-swipe-back="1" data-act="go-welcome">← '+t('back')+'</button>'+
     '<button class="btn-primary tap" data-act="do-join-room">'+t('joinBtn')+'</button>'+
   '</div></div>';
 }
@@ -4123,7 +4123,7 @@ function renderFamilyStep(){
   '<div style="color:var(--muted);font-size:15px;margin-bottom:22px;">'+t('familyStepSub')+'</div>'+
   '<div class="field"><label>'+t('familyNameLabel')+'</label><input id="familyNameInput" value="'+esc(draft.familyName)+'" placeholder="'+t('familyNamePlaceholder')+'"></div>'+
   '<div style="display:flex;gap:10px;margin-top:8px;">'+
-    '<button class="btn-ghost tap" style="flex:0 0 96px;" data-act="go-welcome">← '+t('back')+'</button>'+
+    '<button class="btn-ghost tap" style="flex:0 0 96px;" data-swipe-back="1" data-act="go-welcome">← '+t('back')+'</button>'+
     '<button class="btn-primary tap" data-act="go-parents">'+t('next')+'</button>'+
   '</div>';
 }
@@ -4144,7 +4144,7 @@ function renderParentsStep(){
   });
   if(draft.parents.length < 2) html += '<button class="dashed-btn tap" data-act="add-draft-parent">'+t('addSecondParent')+'</button>';
   html += '<div style="display:flex;gap:10px;">'+
-    '<button class="btn-ghost tap" style="flex:0 0 96px;" data-act="go-family">← '+t('back')+'</button>'+
+    '<button class="btn-ghost tap" style="flex:0 0 96px;" data-swipe-back="1" data-act="go-family">← '+t('back')+'</button>'+
     '<button class="btn-primary tap" data-act="go-children">'+t('next')+'</button>'+
   '</div>';
   return html;
@@ -4173,7 +4173,7 @@ function renderChildrenStep(){
   html += '<button class="dashed-btn tap" data-act="add-draft-child">'+t('addAnotherChild')+'</button>';
   var canFinish = draft.children.some(function(c){ return c.name.trim(); });
   html += '<div style="display:flex;gap:10px;">'+
-    '<button class="btn-ghost tap" style="flex:0 0 96px;" data-act="go-parents">← '+t('back')+'</button>'+
+    '<button class="btn-ghost tap" style="flex:0 0 96px;" data-swipe-back="1" data-act="go-parents">← '+t('back')+'</button>'+
     '<button class="btn-primary tap" data-act="finish-setup" '+(canFinish?'':'disabled')+'>'+t('finishSetup')+' ✓</button>'+
   '</div>';
   return html;
@@ -6095,6 +6095,54 @@ setInterval(function(){
   // App 一直开着、过了零点：新的一天开始了，补结算昨天的自动还款
   if(autoRepayLastDay !== todayStr()){ autoRepayLastDay = todayStr(); scheduleAutoRepay(500); }
 }, 20000);
+
+// ---------------- v3.13.67：全局右划返回 ----------------
+// 在任意页面向右划（手指从左往右、基本水平、够长）＝回到上一步，效果和点页头左上角的「‹」完全一样：
+//  1) 如果开着浮窗（输入数量 / 快捷录入 / 改标准 / 打分等），先把浮窗关掉；
+//  2) 否则点当前页的返回键（整页页头的 ‹，或向导页的「← 返回」），所以每个页面自己的返回逻辑（取消表单、回到原来的滚动位置等）照常生效；
+//  3) 已经在最外层首页、没有返回键的页面，什么都不做。
+// 不会误触发的情况：从输入框 / 文本框开始划、正在输入、月历翻页区（它自己用左右划切换月份）、营养达标行的左划区域、
+// 任何能横向滚动的区域（比如横向滚动的分段按钮）、多指手势、划得太慢、斜着划。
+function isSwipeBackGesture(dx, dy, ms){
+  return dx >= 80 && Math.abs(dx) >= Math.abs(dy) * 2.2 && ms <= 800;
+}
+function swipeBackTarget(){
+  var ov = document.querySelector('.range-picker-overlay');
+  if(ov) return ov.querySelector('.range-picker-close'); // 开着浮窗：只关浮窗（没有关闭键的浮窗不处理）
+  return document.querySelector('#app [data-swipe-back]') || document.querySelector('#app .screen-header .screen-back');
+}
+function swipeStartsInBlockedArea(el){
+  if(!el || !el.closest) return true;
+  if(el.closest('input, textarea, select, [contenteditable], .cal-wrap, .swipe-wrap, [data-no-swipe-back]')) return true;
+  for(var n = el; n && n !== document.body; n = n.parentElement){
+    if(n.scrollWidth > n.clientWidth + 2){
+      var ox = window.getComputedStyle(n).overflowX;
+      if(ox === 'auto' || ox === 'scroll') return true; // 横向可滚动的区域，划动要留给它自己
+    }
+  }
+  return false;
+}
+(function installSwipeBack(){
+  var sx = null, sy = null, st = 0;
+  document.addEventListener('touchstart', function(e){
+    sx = null;
+    if(e.touches.length !== 1) return;
+    var ae = document.activeElement;
+    if(ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return; // 正在输入
+    if(swipeStartsInBlockedArea(e.target)) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if(sx === null) return;
+    var t = e.changedTouches && e.changedTouches[0];
+    var x0 = sx; sx = null;
+    if(!t) return;
+    if(!isSwipeBackGesture(t.clientX - x0, t.clientY - sy, Date.now() - st)) return;
+    var btn = swipeBackTarget();
+    if(btn) btn.click();
+  });
+  document.addEventListener('touchcancel', function(){ sx = null; });
+})();
 
 if('serviceWorker' in navigator){
   var registerSw = function(){

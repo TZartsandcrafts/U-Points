@@ -2,6 +2,8 @@
 // 简单的"离线优先"缓存：把 index.html 本体缓存下来，
 // 这样即使没有网络，重新打开 PWA 也能正常显示（数据仍在 localStorage 里，不受影响）。
 //
+// v3.13.67 更新：全局各页面支持右划返回上一步（逻辑都在 index.html 里，这里只升缓存版本号）。
+//
 // v3.13.66 更新：自定义食物管理列表支持勾选/全选批量删除；营养达标各项左划出现「改标准 / 删除」，已删除的项目可恢复（逻辑都在 index.html 里，这里只升缓存版本号）。
 //
 // v3.13.65 更新：健康页三餐新增「快捷录入」（直接填热量和碳水/蛋白质/脂肪，不换算数量）（逻辑都在 index.html 里，这里只升缓存版本号）。
@@ -66,7 +68,7 @@
 // "改"这条流水的功能，家长也一样不能改，只能删了重记。汇率设置、限时优惠、货币
 // 互转、调整初始金额这几项账户管理功能，仍然只有家长能看到。
 var CACHE_PREFIX = 'u-points-cache-';
-var CACHE_NAME = CACHE_PREFIX + 'v3.13.66';
+var CACHE_NAME = CACHE_PREFIX + 'v3.13.67';
 var APP_SHELL = ['./', './index.html'];
 
 self.addEventListener('install', function(event){
