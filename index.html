@@ -566,14 +566,14 @@ zh: {
   rewardSection:'加分 ✨', penaltySection:'扣分 ⚠️', checklistSection:'每日打卡 ✔️',
   childHomeTabCheckin:'打卡', childHomeTabReward:'加分', childHomeTabPenalty:'减分',
   recentLogsScrollHint:'最新记录', noChecklistYet:'还没有每日打卡项',
-  pointsModeLabel:'计分方式', pointsModeFixed:'固定分值', pointsModeRange:'浮动区间', pointsModeChecklist:'每日打卡(不计分)',
+  pointsModeLabel:'计分方式', pointsModeFixed:'固定分值', pointsModeRange:'浮动区间', pointsModeChecklist:'每日打卡',
   rangeMinLabel:'最小值', rangeMaxLabel:'最大值', rangeHint:'打分时可以在这个区间里挑一个具体分值，做得好选高一点、一般般选低一点',
-  checklistHint:'这是每天需要完成的固定项，只有"完成/未完成"两种状态，不计入积分', fillRangeFieldsToast:'请填写完整的区间范围',
-  checklistWeekendItemLabel:'周末达标项', checklistWeekendItemHint:'勾选后，这一项会算进"周末自动加分"的达标范围（平日打卡不用勾选，平日看的是全部打卡项）',
-  checklistBonusSectionTitle:'打卡自动加分 🎉', checklistBonusHint:'平日（周一至周五）打卡项全部完成，或周末完成勾选的"周末达标项"，会自动加分并弹窗提醒；没完成不会扣分。',
-  checklistWeekdayBonusLabel:'平日加分值', checklistWeekendBonusLabel:'周末加分值',
-  checklistWeekdayBonusLogName:'每日打卡全勤奖', checklistWeekendBonusLogName:'周末打卡达标奖',
-  checklistWeekdayBonusToast:'🎉 今天打卡全勤，自动加 {{points}} 分！', checklistWeekendBonusToast:'🎉 周末打卡达标，自动加 {{points}} 分！',
+  checklistHint:'这是每天需要完成的固定项，只有"完成/未完成"两种状态。每打卡一项自动加分，当天全勤时每个完成项再叠加加分（分值在设置里）。', fillRangeFieldsToast:'请填写完整的区间范围',
+  checklistWeekendItemLabel:'周末达标项', checklistWeekendItemHint:'勾选后，这一项属于"周末达标项"：周末完成全部周末达标项，就算周末全勤（平日打卡不用勾选，平日必须完成全部打卡项才算全勤）。',
+  checklistBonusSectionTitle:'打卡加分规则 ✔️', checklistBonusHint:'每打卡一项加分；当天全勤时，每个完成项再叠加加分。平日（周一至周五）要完成全部打卡项才算全勤；周末只要完成全部"周末达标项"就算全勤，周末顺便完成的平日打卡项也各自加分、一起叠加。平日只完成周末达标项不算全勤。取消打卡会扣回对应的分。',
+  checklistWeekdayBonusLabel:'每打卡一项加分', checklistWeekendBonusLabel:'全勤后每项再叠加',
+ 
+ 
   confirmRangeLog:'确认打分', invalidRangeValue:'请输入有效的分值',
   rangeInputBounds:'可填范围：{{min}} ~ {{max}}，支持一位小数', rangeOutOfBounds:'分值需在 {{min}} ~ {{max}} 之间',
   noRewards:'还没有加分项，去"行为规则"里添加吧', noPenalties:'还没有扣分项',
@@ -632,6 +632,7 @@ zh: {
   quickMealBtn:'⚡ 快捷录入（直接填热量和营养）', quickMealTitle:'快捷录入', quickMealNameLabel:'名称（可不填）', quickMealNamePlaceholder:'例如：学校午餐',
   quickMealCalLabel:'热量 (kcal)', quickMealDefaultName:'快捷录入', quickMealFillToast:'请填写热量',
   quickMealHint:'直接记下这一顿的热量和营养，不换算数量。碳水、蛋白质、脂肪可以不填（按 0 算）。',
+  checklistBonusLogName:'打卡全勤叠加奖（{{n}} 项）', checklistBonusToast:'🎉 今天打卡全勤，每个完成项再叠加 {{each}} 分，共 +{{points}}！',
   customFoodSelectAll:'全选', customFoodSelectedN:'已选 {{n}} 个', customFoodDeleteSelected:'删除所选 ({{n}})',
   customFoodBulkConfirm:'确定删除所选的 {{n}} 个自定义食物？（不影响已经记录过的历史饮食）', customFoodBulkDeletedToast:'已删除 {{n}} 个自定义食物',
   nutriSwipeStd:'改标准', nutriSwipeDel:'删除', nutriSwipeEditGoal:'编辑',
@@ -809,14 +810,14 @@ en: {
   rewardSection:'Reward points ✨', penaltySection:'Deductions ⚠️', checklistSection:'Daily checklist ✔️',
   childHomeTabCheckin:'Check-in', childHomeTabReward:'Earn', childHomeTabPenalty:'Lose',
   recentLogsScrollHint:'Recent', noChecklistYet:'No daily check-in items yet',
-  pointsModeLabel:'Scoring type', pointsModeFixed:'Fixed value', pointsModeRange:'Flexible range', pointsModeChecklist:'Daily checklist (no points)',
+  pointsModeLabel:'Scoring type', pointsModeFixed:'Fixed value', pointsModeRange:'Flexible range', pointsModeChecklist:'Daily check-in',
   rangeMinLabel:'Minimum', rangeMaxLabel:'Maximum', rangeHint:'When logging, pick an exact value in this range — higher for a great job, lower for so-so effort',
-  checklistHint:"A fixed daily item — just done/not-done, doesn't affect points", fillRangeFieldsToast:'Please fill in the full range',
-  checklistWeekendItemLabel:'Counts on weekends', checklistWeekendItemHint:"If checked, this item counts toward the weekend auto-bonus (weekdays always look at all checklist items, no need to check this)",
-  checklistBonusSectionTitle:'Checklist auto-bonus 🎉', checklistBonusHint:"On weekdays (Mon–Fri), completing every checklist item — or on weekends, completing the items marked 'counts on weekends' — automatically awards bonus points with a popup reminder. Not finishing never deducts points.",
-  checklistWeekdayBonusLabel:'Weekday bonus', checklistWeekendBonusLabel:'Weekend bonus',
-  checklistWeekdayBonusLogName:'Daily checklist bonus', checklistWeekendBonusLogName:'Weekend checklist bonus',
-  checklistWeekdayBonusToast:'🎉 Checklist complete today — +{{points}} bonus!', checklistWeekendBonusToast:'🎉 Weekend checklist goal met — +{{points}} bonus!',
+  checklistHint:'A fixed daily item — just done/not-done. Each check-in earns points automatically, and on a full-attendance day every completed item earns a bonus on top (values in Settings).', fillRangeFieldsToast:'Please fill in the full range',
+  checklistWeekendItemLabel:'Counts on weekends', checklistWeekendItemHint:'If checked, this is a "weekend goal item": on weekends, completing all weekend goal items counts as full attendance (weekdays need every check-in item, no need to tick them here).',
+  checklistBonusSectionTitle:'Check-in scoring ✔️', checklistBonusHint:'Each check-in earns points; on a full-attendance day every completed item earns an extra bonus on top. On weekdays (Mon–Fri) you need every check-in item; on weekends completing all "weekend goal items" is enough, and any weekday items done on the weekend also earn points and stack. Only finishing the weekend goal items on a weekday does not count. Unchecking takes the points back.',
+  checklistWeekdayBonusLabel:'Points per check-in', checklistWeekendBonusLabel:'Extra per item on full day',
+ 
+ 
   confirmRangeLog:'Confirm score', invalidRangeValue:'Please enter a valid value',
   rangeInputBounds:'Allowed: {{min}} to {{max}}, one decimal place', rangeOutOfBounds:'Value must be between {{min}} and {{max}}',
   noRewards:'No reward items yet — add some in "Behavior rules"', noPenalties:'No deduction items yet',
@@ -875,6 +876,7 @@ en: {
   quickMealBtn:'⚡ Quick entry (type calories & macros)', quickMealTitle:'Quick entry', quickMealNameLabel:'Name (optional)', quickMealNamePlaceholder:'e.g. School lunch',
   quickMealCalLabel:'Calories (kcal)', quickMealDefaultName:'Quick entry', quickMealFillToast:'Please enter the calories',
   quickMealHint:'Log this meal\'s calories and macros directly, no amount conversion. Carbs, protein and fat can be left blank (counted as 0).',
+  checklistBonusLogName:'Checklist full-day bonus ({{n}} items)', checklistBonusToast:'🎉 Full attendance today — +{{each}} extra per completed item, +{{points}} in total!',
   customFoodSelectAll:'Select all', customFoodSelectedN:'{{n}} selected', customFoodDeleteSelected:'Delete selected ({{n}})',
   customFoodBulkConfirm:'Delete the {{n}} selected custom food(s)? (past meal logs are unaffected)', customFoodBulkDeletedToast:'Deleted {{n}} custom food(s)',
   nutriSwipeStd:'Edit target', nutriSwipeDel:'Delete', nutriSwipeEditGoal:'Edit',
@@ -1016,7 +1018,7 @@ function t(key, vars){
 }
 
 /* ---------------- 版本号（每次更新后手动+1，设置页显示，方便确认多设备是否已同步到最新版） ---------------- */
-var APP_VERSION = '3.13.67';
+var APP_VERSION = '3.13.68';
 var APP_BUILD_DATE = '2026-11-12';
 
 /* ---------------- 本地设备设置（不参与云同步：每台设备各自独立） ---------------- */
@@ -1186,8 +1188,6 @@ function loadData(){
     if(!d.customExercises) d.customExercises = [];
     if(!d.ledgerLogs) d.ledgerLogs = [];
     if(d.family){
-      if(d.family.checklistWeekdayBonus === undefined) d.family.checklistWeekdayBonus = 2;
-      if(d.family.checklistWeekendBonus === undefined) d.family.checklistWeekendBonus = 2;
     }
     // 迁移：行为规则从"全家共享一份"改成"每个孩子各自一份"。
     // 老数据里孩子还没有 behaviors 字段的，用原来的全局规则（或默认规则）复制一份给它。
@@ -1339,7 +1339,7 @@ function addPointLog(childId, behaviorId, overridePoints){
   if(!b || !child) return null;
   var pts;
   if(b.pointsMode==='checklist'){
-    pts = 0;
+    pts = checklistItemPoints(); // v3.13.68：每打卡一项加分（分值在设置里，默认 0.1）
   } else if(b.pointsMode==='range'){
     if(overridePoints!=null){
       var rmn = Math.min(b.pointsMin, b.pointsMax), rmx = Math.max(b.pointsMin, b.pointsMax);
@@ -1368,34 +1368,39 @@ function toggleChecklist(childId, behaviorId){
   var existing = todayChecklistLog(childId, behaviorId);
   if(existing){
     persistDelete('pointLogs', existing.id);
+    rearmThresholds(childId);
   } else {
     addPointLog(childId, behaviorId);
   }
   evaluateChecklistBonus(childId);
 }
 
-/* ---------------- 打卡自动加分：平日全部完成 / 周末完成"周末达标项"，自动加分并弹窗提醒 ----------------
-   规则：
-   - 平日（周一至周五）：孩子当天的全部打卡项都完成 -> 自动加"平日加分值"
-   - 周末（周六/周日）：孩子当天被标记为"周末达标项"的打卡项都完成 -> 自动加"周末加分值"
-     （如果一个孩子没有任何打卡项被标记为周末达标项，周末就不自动加分）
-   - 没有全部完成，不扣分，什么都不做
-   - 每天每个孩子最多加一次；如果之前已经达标加过分，后来又把打卡项取消勾选导致不再达标了，
-     会把这条自动加分记录撤销（避免"先凑齐拿到奖励分，再取消打卡"的漏洞）
-   - 加分点数为 0 时（家长把加分值设为 0）不生成记录、不弹窗 */
+/* ---------------- 打卡计分（v3.13.68 起） ----------------
+   1) 每打卡一项加分（默认 0.1，设置里可改）；取消打卡会扣回这一项的分。
+   2) 当天"全勤"时，当天每个完成的打卡项再叠加加分（默认 0.1）：
+      - 平日（周一至周五）：必须完成全部打卡项才算全勤；只完成"周末达标项"不算。
+      - 周末（周六/周日）：只要完成全部被标记为"周末达标项"的打卡项就算全勤；周末顺便完成的平日打卡项
+        也各自加分，并且和周末达标项一起叠加。如果没有任何打卡项被标记为周末达标项，周末就不会全勤。
+   3) 叠加奖是当天的一条记录，金额＝叠加分值×当天已完成的打卡项数；打卡/取消打卡/删除打卡记录时随时重新计算：
+      全勤时创建或更新，不再全勤就撤销（避免"凑齐拿奖励再取消"的漏洞）。
+   4) 以前"全勤一次性自动加分"的功能取消了；已经记过的历史记录保留不动。 */
 function isWeekendDate(dateStr){
   var d = new Date(dateStr+'T00:00:00');
   var day = d.getDay();
   return day===0 || day===6;
 }
-function checklistBonusAmount(weekend){
-  var f = data.family || {};
-  var v = weekend ? f.checklistWeekendBonus : f.checklistWeekdayBonus;
-  return (v==null || isNaN(v)) ? 2 : Number(v);
+function checklistItemPoints(){
+  var v = data.family && data.family.checklistItemPoints;
+  return (v==null || isNaN(v) || Number(v) < 0) ? 0.1 : Number(v);
+}
+function checklistStackPoints(){
+  var v = data.family && data.family.checklistStackBonus;
+  return (v==null || isNaN(v) || Number(v) < 0) ? 0.1 : Number(v);
 }
 function todayChecklistBonusLog(childId, dateStr){
   return data.pointLogs.find(function(l){ return l.childId===childId && l.date===dateStr && l.source==='checklist-bonus'; });
 }
+// 这一天算不算"全勤"（平日：全部打卡项；周末：全部周末达标项）
 function checklistBonusEligible(child, dateStr){
   var items = (child.behaviors||[]).filter(function(b){ return b.pointsMode==='checklist'; });
   if(!items.length) return false;
@@ -1406,35 +1411,44 @@ function checklistBonusEligible(child, dateStr){
     return data.pointLogs.some(function(l){ return l.childId===child.id && l.behaviorId===b.id && l.date===dateStr && l.source==='checklist'; });
   });
 }
-function evaluateChecklistBonus(childId){
+function evaluateChecklistBonus(childId, dateStr){
   var child = childById(childId);
   if(!child) return;
-  var dateStr = todayStr();
+  dateStr = dateStr || todayStr();
+  var doneLogs = data.pointLogs.filter(function(l){ return l.childId===childId && l.date===dateStr && l.source==='checklist'; });
+  // 今天已经打的卡：分值统一成当前的"每项加分"（升级前打的卡是 0 分，这里补上）
+  if(dateStr === todayStr()){
+    var itemPts = checklistItemPoints();
+    doneLogs.forEach(function(l){
+      if(l.points !== itemPts){ l.points = itemPts; persistEntity('pointLogs', l); }
+    });
+  }
   var existing = todayChecklistBonusLog(childId, dateStr);
-  var eligible = checklistBonusEligible(child, dateStr);
-  if(eligible && !existing){
-    var weekend = isWeekendDate(dateStr);
-    var amt = checklistBonusAmount(weekend);
-    if(amt > 0){
-      var log = {
-        id: uid(), childId: childId, behaviorId: null,
-        name: weekend ? t('checklistWeekendBonusLogName') : t('checklistWeekdayBonusLogName'),
-        name_en: weekend ? 'Weekend checklist bonus' : 'Daily checklist bonus',
-        icon: '🎉', points: amt, date: dateStr, time: (new Date()).toTimeString().slice(0,5), ts: Date.now(),
-        source: 'checklist-bonus'
-      };
-      persistEntity('pointLogs', log);
-      rearmThresholds(childId);
-      toast(t(weekend ? 'checklistWeekendBonusToast' : 'checklistWeekdayBonusToast', {points: fmtPts(amt)}));
+  var amt = Math.round(checklistStackPoints() * doneLogs.length * 100) / 100;
+  if(checklistBonusEligible(child, dateStr) && amt > 0){
+    var nameZh = t('checklistBonusLogName', {n: doneLogs.length});
+    var nameEn = 'Checklist full-day bonus (' + doneLogs.length + ' items)';
+    if(!existing){
+      persistEntity('pointLogs', {
+        id: 'checkbonus-' + childId + '-' + dateStr, childId: childId, behaviorId: null,
+        name: nameZh, name_en: nameEn, icon: '🎉', points: amt, date: dateStr,
+        time: (new Date()).toTimeString().slice(0,5), ts: Date.now(), source: 'checklist-bonus'
+      });
+      toast(t('checklistBonusToast', {each: fmtPts(checklistStackPoints()), points: fmtPts(amt)}));
+    } else if(existing.points !== amt || existing.name !== nameZh){
+      existing.points = amt; existing.name = nameZh; existing.name_en = nameEn;
+      persistEntity('pointLogs', existing);
     }
-  } else if(!eligible && existing){
+  } else if(existing){
     persistDelete('pointLogs', existing.id);
   }
+  rearmThresholds(childId);
 }
 function deletePointLog(logId){
   var log = data.pointLogs.find(function(l){ return l.id===logId; });
   persistDelete('pointLogs', logId);
-  if(log) rearmThresholds(log.childId);
+  if(log && log.source === 'checklist') evaluateChecklistBonus(log.childId, log.date); // 删掉一条打卡记录，当天的全勤叠加奖要跟着重算
+  else if(log) rearmThresholds(log.childId);
 }
 
 /* ---------------- 健康打卡：热量目标计算（Mifflin-St Jeor 估算式，仅供参考） ---------------- */
@@ -3105,7 +3119,7 @@ function renderCalendar(child, recentMode){
   var todayS = todayStr();
   var monthPrefix = y+'-'+String(m+1).padStart(2,'0')+'-';
 
-  var monthLogs = data.pointLogs.filter(function(l){ return l.childId===child.id && l.date.indexOf(monthPrefix)===0 && l.source!=='checklist'; });
+  var monthLogs = data.pointLogs.filter(function(l){ return l.childId===child.id && l.date.indexOf(monthPrefix)===0 && (l.source!=='checklist' || l.points); });
   var dayFlags = {};
   monthLogs.forEach(function(l){
     var f = dayFlags[l.date] || {reward:false, penalty:false};
@@ -3150,7 +3164,7 @@ function renderCalendar(child, recentMode){
         '<div class="cal-recent-scroll">'+recentRows+'</div>'+
       '</div>';
   } else {
-    var selLogs = data.pointLogs.filter(function(l){ return l.childId===child.id && l.date===cs.sel && l.source!=='checklist'; })
+    var selLogs = data.pointLogs.filter(function(l){ return l.childId===child.id && l.date===cs.sel && (l.source!=='checklist' || l.points); })
       .slice().sort(function(a,b){ return (a.time||'') < (b.time||'') ? -1 : 1; });
     var selSum = Math.round(selLogs.reduce(function(s,l){ return s + l.points; }, 0) * 100) / 100;
     var selRows = selLogs.map(function(l){
@@ -4705,8 +4719,8 @@ function renderSettingsScreen(){
     body += '<div class="settings-row" style="margin-top:20px;"><div class="label">'+t('checklistBonusSectionTitle')+'</div></div>'+
       '<div style="font-size:13px;color:var(--muted);margin:-4px 0 12px;line-height:1.5;">'+t('checklistBonusHint')+'</div>'+
       '<div style="display:flex;gap:10px;margin-bottom:18px;">'+
-        '<div class="field" style="flex:1;margin-bottom:0;"><label>'+t('checklistWeekdayBonusLabel')+'</label><input type="number" step="0.1" id="mChecklistWeekdayBonus" value="'+esc((data.family&&data.family.checklistWeekdayBonus!=null)?data.family.checklistWeekdayBonus:2)+'"></div>'+
-        '<div class="field" style="flex:1;margin-bottom:0;"><label>'+t('checklistWeekendBonusLabel')+'</label><input type="number" step="0.1" id="mChecklistWeekendBonus" value="'+esc((data.family&&data.family.checklistWeekendBonus!=null)?data.family.checklistWeekendBonus:2)+'"></div>'+
+        '<div class="field" style="flex:1;margin-bottom:0;"><label>'+t('checklistWeekdayBonusLabel')+'</label><input type="number" step="0.1" min="0" id="mChecklistItemPts" value="'+esc(checklistItemPoints())+'"></div>'+
+        '<div class="field" style="flex:1;margin-bottom:0;"><label>'+t('checklistWeekendBonusLabel')+'</label><input type="number" step="0.1" min="0" id="mChecklistStackPts" value="'+esc(checklistStackPoints())+'"></div>'+
       '</div>';
 
     body += '<div class="settings-row"><div class="label">'+t('dailyRulesSectionTitle')+'</div></div>'+
@@ -4925,16 +4939,17 @@ function bindEvents(){
   var sci = document.getElementById('settingsRoomCodeInput');
   if(sci) sci.addEventListener('input', function(){ settingsRoomCodeDraft = sci.value; });
 
-  var wdBonusInp = document.getElementById('mChecklistWeekdayBonus');
-  if(wdBonusInp) wdBonusInp.addEventListener('change', function(){
+  // v3.13.68：打卡加分规则的两个分值（每打卡一项加分 / 全勤后每项再叠加），改完只对之后的打卡生效
+  var itemPtsInp = document.getElementById('mChecklistItemPts');
+  if(itemPtsInp) itemPtsInp.addEventListener('change', function(){
     if(!data.family) return;
-    data.family.checklistWeekdayBonus = Math.abs(Number(wdBonusInp.value)) || 0;
+    data.family.checklistItemPoints = Math.round(Math.abs(Number(itemPtsInp.value)) * 100) / 100 || 0;
     persistFamily();
   });
-  var weBonusInp = document.getElementById('mChecklistWeekendBonus');
-  if(weBonusInp) weBonusInp.addEventListener('change', function(){
+  var stackPtsInp = document.getElementById('mChecklistStackPts');
+  if(stackPtsInp) stackPtsInp.addEventListener('change', function(){
     if(!data.family) return;
-    data.family.checklistWeekendBonus = Math.abs(Number(weBonusInp.value)) || 0;
+    data.family.checklistStackBonus = Math.round(Math.abs(Number(stackPtsInp.value)) * 100) / 100 || 0;
     persistFamily();
   });
 
@@ -5808,7 +5823,7 @@ function finishSetup(){
   });
   cleanParents.forEach(function(p){ p.updatedAt = ts; });
   data = {
-    family: {name: draft.familyName || t('appName'), createdAt: todayStr(), updatedAt: ts, checklistWeekdayBonus:2, checklistWeekendBonus:2},
+    family: {name: draft.familyName || t('appName'), createdAt: todayStr(), updatedAt: ts},
     parents: cleanParents,
     children: cleanChildren,
     pointLogs: [],
