@@ -632,6 +632,7 @@ zh: {
   quickMealBtn:'⚡ 快捷录入（直接填热量和营养）', quickMealTitle:'快捷录入', quickMealNameLabel:'名称（可不填）', quickMealNamePlaceholder:'例如：学校午餐',
   quickMealCalLabel:'热量 (kcal)', quickMealDefaultName:'快捷录入', quickMealFillToast:'请填写热量',
   quickMealHint:'直接记下这一顿的热量和营养，不换算数量。碳水、蛋白质、脂肪可以不填（按 0 算）。',
+  pointsSetHint:'输入多少，当前积分就直接变成多少（比如输入 0 就变 0）。积分记录里会记一条调整记录。', pointsSetLogName:'手动调整积分：{{from}} → {{to}}', pointsSetDoneToast:'当前积分已调整为 {{points}}', pointsSetNoChangeToast:'积分没有变化', pointsSetInvalidToast:'请输入积分数值',
   checklistBonusLogName:'打卡全勤叠加奖（{{n}} 项）', checklistBonusToast:'🎉 今天打卡全勤，每个完成项再叠加 {{each}} 分，共 +{{points}}！',
   customFoodSelectAll:'全选', customFoodSelectedN:'已选 {{n}} 个', customFoodDeleteSelected:'删除所选 ({{n}})',
   customFoodBulkConfirm:'确定删除所选的 {{n}} 个自定义食物？（不影响已经记录过的历史饮食）', customFoodBulkDeletedToast:'已删除 {{n}} 个自定义食物',
@@ -759,7 +760,7 @@ zh: {
   pendingNaToast:'这一天已经不需要处理（比如已补记三餐），已从清单移除',
   pendingNotifyToast:'有 {{n}} 条每日规则待处理，请到设置里确认',
   adjustInitialMoneyBtn:'调整初始金额', initialMoneyLabel:'初始金额', initialMoneyLogSource:'初始金额调整',
-  adjustInitialPointsBtn:'调整初始积分', initialPointsLabel:'初始积分', initialPointsLogName:'初始积分调整',
+  adjustInitialPointsBtn:'调整当前积分', initialPointsLabel:'把当前积分改为', initialPointsLogName:'初始积分调整',
 },
 en: {
   appName:'U-Points', appTagline:'Family Interaction & Daily Behavior Management',
@@ -876,6 +877,7 @@ en: {
   quickMealBtn:'⚡ Quick entry (type calories & macros)', quickMealTitle:'Quick entry', quickMealNameLabel:'Name (optional)', quickMealNamePlaceholder:'e.g. School lunch',
   quickMealCalLabel:'Calories (kcal)', quickMealDefaultName:'Quick entry', quickMealFillToast:'Please enter the calories',
   quickMealHint:'Log this meal\'s calories and macros directly, no amount conversion. Carbs, protein and fat can be left blank (counted as 0).',
+  pointsSetHint:'Whatever you enter becomes the current points (enter 0 to reset to 0). A record is added to the points history.', pointsSetLogName:'Manual points adjustment: {{from}} → {{to}}', pointsSetDoneToast:'Current points set to {{points}}', pointsSetNoChangeToast:'Points unchanged', pointsSetInvalidToast:'Please enter a number',
   checklistBonusLogName:'Checklist full-day bonus ({{n}} items)', checklistBonusToast:'🎉 Full attendance today — +{{each}} extra per completed item, +{{points}} in total!',
   customFoodSelectAll:'Select all', customFoodSelectedN:'{{n}} selected', customFoodDeleteSelected:'Delete selected ({{n}})',
   customFoodBulkConfirm:'Delete the {{n}} selected custom food(s)? (past meal logs are unaffected)', customFoodBulkDeletedToast:'Deleted {{n}} custom food(s)',
@@ -1003,7 +1005,7 @@ en: {
   pendingNaToast:'That day no longer needs handling (e.g. meals were logged later); removed from the list',
   pendingNotifyToast:'{{n}} daily rule(s) pending, please confirm in Settings',
   adjustInitialMoneyBtn:'Adjust initial balance', initialMoneyLabel:'Initial balance', initialMoneyLogSource:'Initial balance adjustment',
-  adjustInitialPointsBtn:'Adjust initial points', initialPointsLabel:'Initial points', initialPointsLogName:'Initial points adjustment',
+  adjustInitialPointsBtn:'Set current points', initialPointsLabel:'Change current points to', initialPointsLogName:'Initial points adjustment',
 }
 };
 function t(key, vars){
@@ -1018,7 +1020,7 @@ function t(key, vars){
 }
 
 /* ---------------- 版本号（每次更新后手动+1，设置页显示，方便确认多设备是否已同步到最新版） ---------------- */
-var APP_VERSION = '3.13.68';
+var APP_VERSION = '3.13.69';
 var APP_BUILD_DATE = '2026-11-12';
 
 /* ---------------- 本地设备设置（不参与云同步：每台设备各自独立） ---------------- */
@@ -2476,20 +2478,25 @@ function runDailyRules(){
   });
 }
 
-/* ---------------- 初始积分 / 初始金额调整（支持家长自定义起始值） ---------------- */
-function pointsAdjustmentLog(childId){
-  return data.pointLogs.find(function(l){ return l.childId===childId && l.source==='adjustment'; });
-}
-function setPointsAdjustment(childId, value){
-  var existing = pointsAdjustmentLog(childId);
-  if(existing){
-    existing.points = Math.round(value*10)/10;
-    persistEntity('pointLogs', existing);
-  } else {
-    var log = { id: uid(), childId: childId, behaviorId: null, source:'adjustment', name: t('initialPointsLogName'), name_en:'Initial points adjustment', icon:'🎯', points: Math.round(value*10)/10, date: todayStr(), time:(new Date()).toTimeString().slice(0,5), ts: Date.now() };
-    persistEntity('pointLogs', log);
-  }
+/* ---------------- 积分调整 / 初始金额调整 ---------------- */
+// v3.13.69：「调整当前积分」＝直接把当前积分改成输入的值，输入 0 就变 0，输入 10 就变 10，不需要自己算。
+// 实现方式：算出现在的总积分和目标值的差，写一条调整记录（points＝差值），所以总积分一定等于输入值（精确到两位小数）；
+// 积分记录里这条记录的名字写明"从多少调整为多少"。旧版本留下的"初始积分调整"记录原样保留、继续计入总积分。
+// （以前是一个叠加在总分上的"初始偏移量"，输入框填的不是总分，而且还会被四舍五入到一位小数，所以怎么填都对不上。）
+function setPointsTo(childId, target){
+  var cur = pointBalance(childId);
+  target = Math.round(target*100)/100;
+  var delta = Math.round((target - cur)*100)/100;
+  if(delta === 0) return false;
+  var log = {
+    id: uid(), childId: childId, behaviorId: null, source: 'points-set',
+    name: t('pointsSetLogName', {from: fmtPts(cur), to: fmtPts(target)}),
+    name_en: 'Manual points adjustment: ' + fmtPts(cur) + ' → ' + fmtPts(target),
+    icon: '🎯', points: delta, date: todayStr(), time: (new Date()).toTimeString().slice(0,5), ts: Date.now()
+  };
+  persistEntity('pointLogs', log);
   rearmThresholds(childId);
+  return true;
 }
 function ledgerAdjustmentLog(childId, currency){
   return data.ledgerLogs.find(function(l){ return l.childId===childId && l.category==='adjustment' && (l.currency||CURRENCIES[0].code)===currency; });
@@ -4465,7 +4472,8 @@ function renderEditChildScreen(scr, isRoot){
           '</div>'+
         '</div>'+
         (showPointsAdjustForm ? ('<div class="inline-form" style="text-align:left;margin-top:14px;">'+
-          '<div class="field"><label>'+t('initialPointsLabel')+'</label><input type="number" step="0.1" id="mPointsAdjustValue" value="'+(pointsAdjustmentLog(c.id) ? pointsAdjustmentLog(c.id).points : 0)+'"></div>'+
+          '<div class="field"><label>'+t('initialPointsLabel')+'</label><input type="number" step="0.01" inputmode="decimal" id="mPointsAdjustValue" value="'+pointBalance(c.id)+'">'+
+            '<div style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5;">'+t('pointsSetHint')+'</div></div>'+
           '<div style="display:flex;gap:10px;"><button class="btn-ghost tap" data-act="cancel-points-adjust-form">'+t('cancel')+'</button>'+
           '<button class="btn-primary tap" data-act="save-points-adjust" data-id="'+c.id+'">'+t('save')+'</button></div>'+
         '</div>') : '')+
@@ -5395,9 +5403,12 @@ function handleAction(act, id, value, el){
   else if(act==='open-points-adjust-form'){ showPointsAdjustForm=true; render(); }
   else if(act==='cancel-points-adjust-form'){ showPointsAdjustForm=false; render(); }
   else if(act==='save-points-adjust'){
-    var pAdjVal = parseFloat(document.getElementById('mPointsAdjustValue').value) || 0;
-    setPointsAdjustment(id, pAdjVal);
+    var pAdjEl = document.getElementById('mPointsAdjustValue');
+    var pAdjVal = parseFloat(String(pAdjEl ? pAdjEl.value : '').replace(',', '.'));
+    if(isNaN(pAdjVal)){ toast(t('pointsSetInvalidToast')); return; } // 空着不会被当成 0
+    var pAdjChanged = setPointsTo(id, pAdjVal);
     showPointsAdjustForm = false;
+    toast(pAdjChanged ? t('pointsSetDoneToast', {points: fmtPts(pAdjVal)}) : t('pointsSetNoChangeToast'));
     render();
   }
   else if(act==='set-activity-level'){ var c = data.children.find(function(x){return x.id===id;}); if(c){ c.activityLevel=value; persistEntity('children', c);} render(); }
