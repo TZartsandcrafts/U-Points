@@ -1020,7 +1020,7 @@ function t(key, vars){
 }
 
 /* ---------------- 版本号（每次更新后手动+1，设置页显示，方便确认多设备是否已同步到最新版） ---------------- */
-var APP_VERSION = '3.13.69';
+var APP_VERSION = '3.13.70';
 var APP_BUILD_DATE = '2026-11-12';
 
 /* ---------------- 本地设备设置（不参与云同步：每台设备各自独立） ---------------- */
@@ -3540,7 +3540,7 @@ function renderQuickMealPicker(child){
       '<div class="field" style="margin-bottom:8px;"><label>'+t('mealTypeFieldLabel')+'</label>'+segmentedHtml('set-meal-type', child.id, mealTypeDraft, mealTypeOpts)+'</div>'+
       '<div class="field" style="margin-bottom:8px;"><label>'+t('quickMealNameLabel')+'</label><input type="text" id="mQuickName" placeholder="'+esc(t('quickMealNamePlaceholder'))+'" value="'+esc(d.name)+'" autocomplete="off"></div>'+
       '<div class="field" style="margin-bottom:8px;"><label>'+t('quickMealCalLabel')+'</label>'+
-        '<input type="text" inputmode="decimal" data-decimal1="1" id="mQuickCal" placeholder="300" value="'+esc(d.cal)+'" autocomplete="off"></div>'+
+        '<input type="text" inputmode="decimal" data-decimal1="1" data-autofocus="1" id="mQuickCal" placeholder="300" value="'+esc(d.cal)+'" autocomplete="off"></div>'+
       '<div class="field" style="margin-bottom:8px;"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">'+
         numField(t('carbGLabel'), 'mQuickCarb', d.carb)+numField(t('proteinGLabel'), 'mQuickProtein', d.protein)+numField(t('fatGLabel'), 'mQuickFat', d.fat)+
       '</div></div>'+
@@ -4787,7 +4787,9 @@ function renderPendingRulesScreen(){
 function bindEvents(){
   document.querySelectorAll('[data-act]').forEach(function(el){
     el.addEventListener('click', function(){
+      var beforeIds = snapshotInputIds();
       handleAction(el.getAttribute('data-act'), el.getAttribute('data-id'), el.getAttribute('data-value'), el);
+      try{ autoFocusNewInput(beforeIds); }catch(e){ console.warn('autofocus failed', e); } // v3.13.70：点开表单/浮窗后自动聚焦并弹出键盘
     });
   });
   var fi = document.getElementById('importFile');
@@ -6121,6 +6123,85 @@ setInterval(function(){
   // App 一直开着、过了零点：新的一天开始了，补结算昨天的自动还款
   if(autoRepayLastDay !== todayStr()){ autoRepayLastDay = todayStr(); scheduleAutoRepay(500); }
 }, 20000);
+
+// ---------------- v3.13.70：输入框「点开即选中、直接输入」 ----------------
+// 规则一（全局）：任何文本/数字输入框，只要获得焦点，里面已有的内容就自动全选——点进去直接输入就是替换，不用手动删。
+//   再点一下输入框，才是正常的把光标放到点的位置（想改其中一个字/数字时用）。
+// 规则二（点开表单/浮窗时）：点开一个带输入框的表单页、浮窗、小表单后，自动聚焦合适的输入框并弹出键盘：
+//   - 编辑已有的项目（名称已经有内容）：聚焦带数字的那一格并选中，弹出数字键盘（比如点开某个加分项，直接改分值）；
+//   - 新增（名称是空的）：聚焦第一个空的输入框；
+//   - 输入框带 data-autofocus 的优先；字段很多的设置面板（超过 6 个输入框）不自动聚焦，免得一打开就弹键盘。
+// iOS 只允许在用户点击的那一下里弹出键盘，所以聚焦放在点击处理完、页面重绘之后同步执行。
+var TEXT_ENTRY_TYPES = ['text','number','tel','search','email','url','password'];
+function isTextEntryInput(el){
+  if(!el || el.tagName !== 'INPUT') return false;
+  var type = (el.getAttribute('type') || 'text').toLowerCase();
+  if(TEXT_ENTRY_TYPES.indexOf(type) < 0) return false;
+  return !(el.readOnly || el.disabled);
+}
+function isNumericInput(el){
+  var type = (el.getAttribute('type') || 'text').toLowerCase();
+  var im = (el.getAttribute('inputmode') || '').toLowerCase();
+  return type === 'number' || type === 'tel' || im === 'decimal' || im === 'numeric';
+}
+function selectInputContent(el){
+  try{ el.select(); }catch(e){}
+  try{ el.setSelectionRange(0, 9999); }catch(e){}
+}
+// 从"新出现的输入框"里挑一个该聚焦的（list 按页面顺序）
+function pickAutoFocusInput(list){
+  if(!list.length) return null;
+  var i;
+  for(i = 0; i < list.length; i++) if(list[i].getAttribute('data-autofocus') !== null) return list[i];
+  var textFilled = list.some(function(el){ return !isNumericInput(el) && String(el.value || '') !== ''; });
+  if(textFilled){ // 编辑：优先带数字的
+    for(i = 0; i < list.length; i++) if(isNumericInput(list[i]) && String(list[i].value || '') !== '') return list[i];
+    return list[0];
+  }
+  for(i = 0; i < list.length; i++) if(String(list[i].value || '') === '') return list[i]; // 新增：第一个空的
+  for(i = 0; i < list.length; i++) if(isNumericInput(list[i])) return list[i];
+  return list[0];
+}
+function snapshotInputIds(){
+  var ids = {};
+  document.querySelectorAll('input[id]').forEach(function(el){ ids[el.id] = true; });
+  return ids;
+}
+function autoFocusNewInput(beforeIds){
+  var scr = (typeof currentScreen === 'function') ? currentScreen() : null;
+  var pageForm = !!(scr && ['formPage','foodGoalForm','addChild','addParent'].indexOf(scr.type) >= 0);
+  var roots, limit = 6;
+  var ov = document.querySelector('.range-picker-overlay');
+  if(ov) roots = [ov];
+  else if(pageForm){ roots = [document.getElementById('app')]; limit = 8; }
+  else roots = Array.prototype.slice.call(document.querySelectorAll('.inline-form'));
+  var ae = document.activeElement;
+  if(ae && ae.tagName === 'INPUT') return; // 已经有输入框拿到焦点了（比如 autofocus）
+  var cands = [];
+  roots.forEach(function(root){
+    if(!root) return;
+    root.querySelectorAll('input').forEach(function(el){
+      if(el.id && !beforeIds[el.id] && isTextEntryInput(el) && el.getClientRects().length) cands.push(el);
+    });
+  });
+  if(!cands.length || cands.length > limit) return;
+  var target = pickAutoFocusInput(cands);
+  if(!target) return;
+  try{ target.focus(); }catch(e){}
+  selectInputContent(target);
+}
+document.addEventListener('focusin', function(e){
+  var el = e.target;
+  if(!isTextEntryInput(el)) return;
+  setTimeout(function(){
+    if(document.activeElement !== el) return;
+    selectInputContent(el);
+    // iOS 有时会在这之后才把光标落下来，再补一次（光标是折叠状态才补，避免打断用户手动定位）
+    setTimeout(function(){
+      if(document.activeElement === el && el.value && el.selectionStart === el.selectionEnd && el.selectionStart === el.value.length) selectInputContent(el);
+    }, 60);
+  }, 0);
+});
 
 // ---------------- v3.13.67：全局右划返回 ----------------
 // 在任意页面向右划（手指从左往右、基本水平、够长）＝回到上一步，效果和点页头左上角的「‹」完全一样：
