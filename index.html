@@ -568,10 +568,10 @@ zh: {
   recentLogsScrollHint:'最新记录', noChecklistYet:'还没有每日打卡项',
   pointsModeLabel:'计分方式', pointsModeFixed:'固定分值', pointsModeRange:'浮动区间', pointsModeChecklist:'每日打卡',
   rangeMinLabel:'最小值', rangeMaxLabel:'最大值', rangeHint:'打分时可以在这个区间里挑一个具体分值，做得好选高一点、一般般选低一点',
-  checklistHint:'这是每天需要完成的固定项，只有"完成/未完成"两种状态。每打卡一项自动加分，当天全勤时每个完成项再叠加加分（分值在设置里）。', fillRangeFieldsToast:'请填写完整的区间范围',
-  checklistWeekendItemLabel:'周末达标项', checklistWeekendItemHint:'勾选后，这一项属于"周末达标项"：周末完成全部周末达标项，就算周末全勤（平日打卡不用勾选，平日必须完成全部打卡项才算全勤）。',
-  checklistBonusSectionTitle:'打卡加分规则 ✔️', checklistBonusHint:'每打卡一项加分；当天全勤时，每个完成项再叠加加分。平日（周一至周五）要完成全部打卡项才算全勤；周末只要完成全部"周末达标项"就算全勤，周末顺便完成的平日打卡项也各自加分、一起叠加。平日只完成周末达标项不算全勤。取消打卡会扣回对应的分。',
-  checklistWeekdayBonusLabel:'每打卡一项加分', checklistWeekendBonusLabel:'全勤后每项再叠加',
+  checklistHint:'这是每天需要完成的固定项。可以选「加减分」（打卡加分、未打卡每天 24 点自动扣分、全勤双倍），或「只打卡」（只记录是否完成，不计分、不强制）。', fillRangeFieldsToast:'请填写完整的区间范围',
+  checklistWeekendItemLabel:'周末达标项', checklistWeekendItemHint:'勾选后，这一项属于"周末达标项"：周末必须完成全部周末达标项才算周末全勤，没完成的会按设置扣分。平日则必须完成全部「加减分」打卡项（包括周末达标项）。',
+ 
+ 
  
  
   confirmRangeLog:'确认打分', invalidRangeValue:'请输入有效的分值',
@@ -633,7 +633,14 @@ zh: {
   quickMealCalLabel:'热量 (kcal)', quickMealDefaultName:'快捷录入', quickMealFillToast:'请填写热量',
   quickMealHint:'直接记下这一顿的热量和营养，不换算数量。碳水、蛋白质、脂肪可以不填（按 0 算）。',
   pointsSetHint:'输入多少，当前积分就直接变成多少（比如输入 0 就变 0）。积分记录里会记一条调整记录。', pointsSetLogName:'手动调整积分：{{from}} → {{to}}', pointsSetDoneToast:'当前积分已调整为 {{points}}', pointsSetNoChangeToast:'积分没有变化', pointsSetInvalidToast:'请输入积分数值',
-  checklistBonusLogName:'打卡全勤叠加奖（{{n}} 项）', checklistBonusToast:'🎉 今天打卡全勤，每个完成项再叠加 {{each}} 分，共 +{{points}}！',
+  checklistScoredLabel:'计分方式', checklistScoredOn:'加减分', checklistScoredOff:'只打卡',
+  checklistAddPtsLabel:'打卡加分', checklistMissPtsLabel:'未打卡扣分',
+  checklistScoredHint:'打卡加「打卡加分」；每天 24 点没打卡的，自动扣「未打卡扣分」（填 0 就不扣）。完成当天全部必须完成的加减分打卡项时，每个完成项再加一份自己的打卡加分（双倍）。扣分值只从设置当天起生效，不追溯以前。',
+  checklistPlainHint:'只打卡：只记录是否完成，不计分，也不强制——没打卡不扣分，不影响全勤。',
+  checklistMissLogName:'未打卡：{{name}}', checklistMissToast:'有 {{n}} 项打卡没完成，已自动扣分',
+  dailyRuleCheckmissName:'未打卡项扣分', dailyRuleCheckmissDesc:'每天 24 点，当天没打卡的「加减分」打卡项，按各项设置的「未打卡扣分」自动扣分（扣分值在每个打卡项的编辑页里设置）。',
+  pendingDay_checkmiss:'{{date}} 的未打卡扣分',
+  checklistBonusLogName:'打卡全勤叠加奖（{{n}} 项）', checklistBonusToast:'🎉 今天打卡全勤，每个完成项再加一份分值（双倍），共 +{{points}}！',
   customFoodSelectAll:'全选', customFoodSelectedN:'已选 {{n}} 个', customFoodDeleteSelected:'删除所选 ({{n}})',
   customFoodBulkConfirm:'确定删除所选的 {{n}} 个自定义食物？（不影响已经记录过的历史饮食）', customFoodBulkDeletedToast:'已删除 {{n}} 个自定义食物',
   nutriSwipeStd:'改标准', nutriSwipeDel:'删除', nutriSwipeEditGoal:'编辑',
@@ -746,7 +753,7 @@ zh: {
   autoRepayLogName:'自动还款（{{date}} 结算 · {{cur}}）', autoRepayLedgerSource:'积分自动还款（{{date}} 结算）', autoRepayLedgerSourceSpecial:'积分自动还款（{{date}} 结算 · {{offer}} 优惠价）',
   autoRepayToast:'自动还款：用 {{points}} 积分还了 {{money}}',
   dailyRulesSectionTitle:'每日规则：自动 / 手动',
-  dailyRulesHint:'下面三条规则默认每天自动执行（次日有设备打开 App 时补做）。改成「手动」后，从改选当天起这条规则不再自动执行，而是把需要处理的日期记到「待处理」清单里，由你逐天确认或跳过；改选之前的日期仍然自动处理，不受影响。全家统一设置。',
+  dailyRulesHint:'下面这几条规则默认每天自动执行（次日有设备打开 App 时补做）。改成「手动」后，从改选当天起这条规则不再自动执行，而是把需要处理的日期记到「待处理」清单里，由你逐天确认或跳过；改选之前的日期仍然自动处理，不受影响。全家统一设置。',
   dailyRuleNutritionName:'营养达标结算', dailyRuleNutritionDesc:'健康页营养达标（含食物目标）的加分，每天结算前一天。',
   dailyRuleRepayName:'积分自动还款', dailyRuleRepayDesc:'账户余额为负时，按设置的比例把积分自动换成零花钱还款（比例在孩子的记账页设置）。',
   dailyRuleNologName:'前一天没有三餐记录扣 1 分', dailyRuleNologDesc:'前一天一条三餐记录都没有，次日扣 1 分。',
@@ -813,10 +820,10 @@ en: {
   recentLogsScrollHint:'Recent', noChecklistYet:'No daily check-in items yet',
   pointsModeLabel:'Scoring type', pointsModeFixed:'Fixed value', pointsModeRange:'Flexible range', pointsModeChecklist:'Daily check-in',
   rangeMinLabel:'Minimum', rangeMaxLabel:'Maximum', rangeHint:'When logging, pick an exact value in this range — higher for a great job, lower for so-so effort',
-  checklistHint:'A fixed daily item — just done/not-done. Each check-in earns points automatically, and on a full-attendance day every completed item earns a bonus on top (values in Settings).', fillRangeFieldsToast:'Please fill in the full range',
-  checklistWeekendItemLabel:'Counts on weekends', checklistWeekendItemHint:'If checked, this is a "weekend goal item": on weekends, completing all weekend goal items counts as full attendance (weekdays need every check-in item, no need to tick them here).',
-  checklistBonusSectionTitle:'Check-in scoring ✔️', checklistBonusHint:'Each check-in earns points; on a full-attendance day every completed item earns an extra bonus on top. On weekdays (Mon–Fri) you need every check-in item; on weekends completing all "weekend goal items" is enough, and any weekday items done on the weekend also earn points and stack. Only finishing the weekend goal items on a weekday does not count. Unchecking takes the points back.',
-  checklistWeekdayBonusLabel:'Points per check-in', checklistWeekendBonusLabel:'Extra per item on full day',
+  checklistHint:'A fixed daily item. Choose "Scored" (check-in earns points, a missed item is deducted automatically at midnight, full attendance doubles the points) or "Check-in only" (just recorded: no points, not required).', fillRangeFieldsToast:'Please fill in the full range',
+  checklistWeekendItemLabel:'Counts on weekends', checklistWeekendItemHint:'If checked, this is a "weekend goal item": on weekends all weekend goal items are required for full attendance, and missed ones are deducted. On weekdays every scored check-in item is required (weekend goal items included).',
+ 
+ 
  
  
   confirmRangeLog:'Confirm score', invalidRangeValue:'Please enter a valid value',
@@ -878,7 +885,14 @@ en: {
   quickMealCalLabel:'Calories (kcal)', quickMealDefaultName:'Quick entry', quickMealFillToast:'Please enter the calories',
   quickMealHint:'Log this meal\'s calories and macros directly, no amount conversion. Carbs, protein and fat can be left blank (counted as 0).',
   pointsSetHint:'Whatever you enter becomes the current points (enter 0 to reset to 0). A record is added to the points history.', pointsSetLogName:'Manual points adjustment: {{from}} → {{to}}', pointsSetDoneToast:'Current points set to {{points}}', pointsSetNoChangeToast:'Points unchanged', pointsSetInvalidToast:'Please enter a number',
-  checklistBonusLogName:'Checklist full-day bonus ({{n}} items)', checklistBonusToast:'🎉 Full attendance today — +{{each}} extra per completed item, +{{points}} in total!',
+  checklistScoredLabel:'Scoring', checklistScoredOn:'Scored', checklistScoredOff:'Check-in only',
+  checklistAddPtsLabel:'Points for checking in', checklistMissPtsLabel:'Deduction if missed',
+  checklistScoredHint:'Checking in earns the first value; an item not checked by midnight is deducted automatically by the second (0 = no deduction). Completing every required scored item for the day earns each completed item its points again (double). A deduction only applies from the day you set it, never retroactively.',
+  checklistPlainHint:'Check-in only: just records whether it was done. No points, not required — missing it costs nothing and does not affect full attendance.',
+  checklistMissLogName:'Missed check-in: {{name}}', checklistMissToast:'{{n}} check-in item(s) were missed and deducted automatically',
+  dailyRuleCheckmissName:'Missed check-in deduction', dailyRuleCheckmissDesc:'At midnight, each scored check-in item not checked that day is deducted by its own "deduction if missed" value (set on each item\'s edit page).',
+  pendingDay_checkmiss:'Missed check-in deduction for {{date}}',
+  checklistBonusLogName:'Checklist full-day bonus ({{n}} items)', checklistBonusToast:'🎉 Full attendance today — every completed item earns its points again (double), +{{points}} in total!',
   customFoodSelectAll:'Select all', customFoodSelectedN:'{{n}} selected', customFoodDeleteSelected:'Delete selected ({{n}})',
   customFoodBulkConfirm:'Delete the {{n}} selected custom food(s)? (past meal logs are unaffected)', customFoodBulkDeletedToast:'Deleted {{n}} custom food(s)',
   nutriSwipeStd:'Edit target', nutriSwipeDel:'Delete', nutriSwipeEditGoal:'Edit',
@@ -991,7 +1005,7 @@ en: {
   autoRepayLogName:'Auto repayment ({{date}} · {{cur}})', autoRepayLedgerSource:'Auto repayment from points ({{date}})', autoRepayLedgerSourceSpecial:'Auto repayment from points ({{date}} · {{offer}} rate)',
   autoRepayToast:'Auto repayment: {{points}} points repaid {{money}}',
   dailyRulesSectionTitle:'Daily rules: auto / manual',
-  dailyRulesHint:'The three rules below run automatically every day by default (caught up when a device opens the app the next day). Switch one to Manual and, from the day you switch, it no longer runs by itself: the days that need handling are listed under Pending for you to confirm or skip one by one. Days before the switch are still handled automatically. Applies to the whole family.',
+  dailyRulesHint:'The rules below run automatically every day by default (caught up when a device opens the app the next day). Switch one to Manual and, from the day you switch, it no longer runs by itself: the days that need handling are listed under Pending for you to confirm or skip one by one. Days before the switch are still handled automatically. Applies to the whole family.',
   dailyRuleNutritionName:'Nutrition settlement', dailyRuleNutritionDesc:'Points for Nutrition Goals (including food goals), settled for the previous day.',
   dailyRuleRepayName:'Auto repayment', dailyRuleRepayDesc:'While the balance is negative, points are converted to allowance at the set percentage to repay it (set on the child\'s Ledger tab).',
   dailyRuleNologName:'No meals logged the day before: -1', dailyRuleNologDesc:'If no meals were logged at all the day before, -1 point the next day.',
@@ -1020,7 +1034,7 @@ function t(key, vars){
 }
 
 /* ---------------- 版本号（每次更新后手动+1，设置页显示，方便确认多设备是否已同步到最新版） ---------------- */
-var APP_VERSION = '3.13.70';
+var APP_VERSION = '3.13.71';
 var APP_BUILD_DATE = '2026-11-12';
 
 /* ---------------- 本地设备设置（不参与云同步：每台设备各自独立） ---------------- */
@@ -1341,7 +1355,7 @@ function addPointLog(childId, behaviorId, overridePoints){
   if(!b || !child) return null;
   var pts;
   if(b.pointsMode==='checklist'){
-    pts = checklistItemPoints(); // v3.13.68：每打卡一项加分（分值在设置里，默认 0.1）
+    pts = itemCheckPoints(b); // v3.13.71：每个打卡项各自的"打卡加分"（在打卡项编辑页设置；只打卡的项是 0）
   } else if(b.pointsMode==='range'){
     if(overridePoints!=null){
       var rmn = Math.min(b.pointsMin, b.pointsMax), rmx = Math.max(b.pointsMin, b.pointsMax);
@@ -1377,66 +1391,73 @@ function toggleChecklist(childId, behaviorId){
   evaluateChecklistBonus(childId);
 }
 
-/* ---------------- 打卡计分（v3.13.68 起） ----------------
-   1) 每打卡一项加分（默认 0.1，设置里可改）；取消打卡会扣回这一项的分。
-   2) 当天"全勤"时，当天每个完成的打卡项再叠加加分（默认 0.1）：
-      - 平日（周一至周五）：必须完成全部打卡项才算全勤；只完成"周末达标项"不算。
-      - 周末（周六/周日）：只要完成全部被标记为"周末达标项"的打卡项就算全勤；周末顺便完成的平日打卡项
-        也各自加分，并且和周末达标项一起叠加。如果没有任何打卡项被标记为周末达标项，周末就不会全勤。
-   3) 叠加奖是当天的一条记录，金额＝叠加分值×当天已完成的打卡项数；打卡/取消打卡/删除打卡记录时随时重新计算：
-      全勤时创建或更新，不再全勤就撤销（避免"凑齐拿奖励再取消"的漏洞）。
-   4) 以前"全勤一次性自动加分"的功能取消了；已经记过的历史记录保留不动。 */
+/* ---------------- 打卡计分（v3.13.71 起） ----------------
+   每个打卡项在自己的编辑页里选「加减分」或「只打卡」：
+   · 只打卡：只记录是否完成，不计分、不强制、未打卡也不扣分，不影响全勤。
+   · 加减分：打卡加「打卡加分」；未打卡在每天 24 点自动扣「未打卡扣分」（默认 0＝不扣，逐项设置后生效）。
+   必须完成的范围（未打卡要扣分、全部完成才算全勤）只看「加减分」打卡项：
+      - 平日（周一至周五）：全部「加减分」打卡项（包括标记为周末达标项的）；
+      - 周末（周六/周日）：只看标记为「周末达标项」的「加减分」打卡项；周末顺便完成的其它项也各自加分，但不做也不扣分。
+   全勤双倍：当天全勤时，每个完成的「加减分」打卡项再加一份它自己的打卡加分（相当于双倍）。双倍奖是当天的一条记录，
+   金额＝当天已完成的各加减分项的打卡加分之和，打卡/取消打卡/删除打卡记录时随时重算，不再全勤就撤销。 */
 function isWeekendDate(dateStr){
   var d = new Date(dateStr+'T00:00:00');
   var day = d.getDay();
   return day===0 || day===6;
 }
+// 老版本留下的全局"每打卡一项加分"：现在只作为没单独设置过加分值的打卡项的默认值（默认 0.1）
 function checklistItemPoints(){
   var v = data.family && data.family.checklistItemPoints;
   return (v==null || isNaN(v) || Number(v) < 0) ? 0.1 : Number(v);
 }
-function checklistStackPoints(){
-  var v = data.family && data.family.checklistStackBonus;
-  return (v==null || isNaN(v) || Number(v) < 0) ? 0.1 : Number(v);
+function checklistIsScored(b){ return b.pointsMode==='checklist' && b.checkScored !== false; }
+function itemCheckPoints(b){ // 这个打卡项打一次卡得多少分（只打卡的项＝0）
+  if(!checklistIsScored(b)) return 0;
+  var v = b.checkPoints;
+  return (v==null || isNaN(v) || Number(v) < 0) ? checklistItemPoints() : Number(v);
 }
 function todayChecklistBonusLog(childId, dateStr){
   return data.pointLogs.find(function(l){ return l.childId===childId && l.date===dateStr && l.source==='checklist-bonus'; });
 }
-// 这一天算不算"全勤"（平日：全部打卡项；周末：全部周末达标项）
+// 这一天"必须完成"的加减分打卡项
+function checklistRequiredItems(child, dateStr){
+  var scored = (child.behaviors||[]).filter(checklistIsScored);
+  return isWeekendDate(dateStr) ? scored.filter(function(b){ return b.weekendItem; }) : scored;
+}
+function checklistDoneOn(childId, behaviorId, dateStr){
+  return data.pointLogs.some(function(l){ return l.childId===childId && l.behaviorId===behaviorId && l.date===dateStr && l.source==='checklist'; });
+}
 function checklistBonusEligible(child, dateStr){
-  var items = (child.behaviors||[]).filter(function(b){ return b.pointsMode==='checklist'; });
-  if(!items.length) return false;
-  var weekend = isWeekendDate(dateStr);
-  var relevant = weekend ? items.filter(function(b){ return b.weekendItem; }) : items;
+  var relevant = checklistRequiredItems(child, dateStr);
   if(!relevant.length) return false;
-  return relevant.every(function(b){
-    return data.pointLogs.some(function(l){ return l.childId===child.id && l.behaviorId===b.id && l.date===dateStr && l.source==='checklist'; });
-  });
+  return relevant.every(function(b){ return checklistDoneOn(child.id, b.id, dateStr); });
 }
 function evaluateChecklistBonus(childId, dateStr){
   var child = childById(childId);
   if(!child) return;
   dateStr = dateStr || todayStr();
   var doneLogs = data.pointLogs.filter(function(l){ return l.childId===childId && l.date===dateStr && l.source==='checklist'; });
-  // 今天已经打的卡：分值统一成当前的"每项加分"（升级前打的卡是 0 分，这里补上）
+  // 今天已经打的卡：分值统一成各项当前的"打卡加分"（升级前打的卡是 0 分、改过加分值、改成只打卡，这里都对齐）
   if(dateStr === todayStr()){
-    var itemPts = checklistItemPoints();
     doneLogs.forEach(function(l){
-      if(l.points !== itemPts){ l.points = itemPts; persistEntity('pointLogs', l); }
+      var b = (child.behaviors||[]).find(function(x){ return x.id === l.behaviorId; });
+      var expect = b ? itemCheckPoints(b) : (l.points || 0);
+      if(l.points !== expect){ l.points = expect; persistEntity('pointLogs', l); }
     });
   }
   var existing = todayChecklistBonusLog(childId, dateStr);
-  var amt = Math.round(checklistStackPoints() * doneLogs.length * 100) / 100;
+  var scoredDone = doneLogs.filter(function(l){ return l.points > 0; });
+  var amt = Math.round(scoredDone.reduce(function(sum, l){ return sum + l.points; }, 0) * 100) / 100;
   if(checklistBonusEligible(child, dateStr) && amt > 0){
-    var nameZh = t('checklistBonusLogName', {n: doneLogs.length});
-    var nameEn = 'Checklist full-day bonus (' + doneLogs.length + ' items)';
+    var nameZh = t('checklistBonusLogName', {n: scoredDone.length});
+    var nameEn = 'Checklist full-day bonus (' + scoredDone.length + ' items)';
     if(!existing){
       persistEntity('pointLogs', {
         id: 'checkbonus-' + childId + '-' + dateStr, childId: childId, behaviorId: null,
         name: nameZh, name_en: nameEn, icon: '🎉', points: amt, date: dateStr,
         time: (new Date()).toTimeString().slice(0,5), ts: Date.now(), source: 'checklist-bonus'
       });
-      toast(t('checklistBonusToast', {each: fmtPts(checklistStackPoints()), points: fmtPts(amt)}));
+      toast(t('checklistBonusToast', {points: fmtPts(amt)}));
     } else if(existing.points !== amt || existing.name !== nameZh){
       existing.points = amt; existing.name = nameZh; existing.name_en = nameEn;
       persistEntity('pointLogs', existing);
@@ -1445,6 +1466,37 @@ function evaluateChecklistBonus(childId, dateStr){
     persistDelete('pointLogs', existing.id);
   }
   rearmThresholds(childId);
+}
+// 每天 24 点的"未打卡扣分"：这一天必须完成、没打卡、并且设置了扣分值的加减分打卡项。
+// 扣分值只对"设置那天及以后"的日子生效（missPenaltyFrom），不会追溯扣以前的日子。
+function checklistMissItems(child, day){
+  return checklistRequiredItems(child, day).filter(function(b){
+    var pen = Number(b.missPenalty) || 0;
+    if(!(pen > 0)) return false;
+    if(b.missPenaltyFrom && day < b.missPenaltyFrom) return false;
+    return !checklistDoneOn(child.id, b.id, day);
+  });
+}
+// 给这一天每个没打卡的项记一笔扣分（id 固定：孩子+打卡项+日期，重复调用不会重复扣），记在次日 00:00。返回新扣了几项。
+function applyChecklistMiss(childId, day, manual){
+  var child = childById(childId);
+  if(!child) return 0;
+  var n = 0;
+  checklistMissItems(child, day).forEach(function(b){
+    var pid = 'checkmiss-' + childId + '-' + b.id + '-' + day;
+    if(data.pointLogs.some(function(l){ return l.id === pid; })) return;
+    var pen = Math.round(Number(b.missPenalty) * 100) / 100;
+    var log = {
+      id: pid, childId: childId, behaviorId: b.id, source: 'checklist-miss',
+      name: t('checklistMissLogName', {name: b.name}), name_en: 'Missed check-in: ' + (b.name_en || b.name),
+      icon: b.icon || '⏰', points: -pen, date: dateStrAddDays(day, 1), time: '00:00', ts: Date.now()
+    };
+    if(manual) log.manual = true;
+    persistEntity('pointLogs', log);
+    n++;
+  });
+  if(n) rearmThresholds(childId);
+  return n;
 }
 function deletePointLog(logId){
   var log = data.pointLogs.find(function(l){ return l.id===logId; });
@@ -2216,8 +2268,8 @@ function nutritionAutoEnabled(){
 // 老版本留下的"营养手动"没有 manualSince，按"所有日子都手动"处理（和以前一样）。
 // 手动时，每日结算流水线遇到需要处理的日子，不执行，而是记进这个孩子 dailyState.pending[规则]（日期数组），
 // 在设置 →「待处理的每日规则」里由家长逐天执行或跳过；执行的结果和自动执行完全一样（记录 id 固定，不会重复）。
-var DAILY_RULES = ['nutrition', 'repay', 'nolog'];
-function dailyRuleFlagKey(rule){ return rule === 'nutrition' ? 'nutritionAutoSettle' : (rule === 'repay' ? 'repayAutoSettle' : 'noLogAutoSettle'); }
+var DAILY_RULES = ['nutrition', 'repay', 'nolog', 'checkmiss'];
+function dailyRuleFlagKey(rule){ return {nutrition:'nutritionAutoSettle', repay:'repayAutoSettle', nolog:'noLogAutoSettle', checkmiss:'checkMissAutoSettle'}[rule]; }
 function dailyRuleAuto(rule){ return !(data.family && data.family[dailyRuleFlagKey(rule)] === false); }
 function ruleManualOn(rule, day){
   if(dailyRuleAuto(rule)) return false;
@@ -2332,7 +2384,7 @@ function finishDay(childId, day){
 // 结算某个孩子的某一天（同步执行，三件事按固定顺序）
 function settleOneDay(childId, day, carry){
   var child = childById(childId);
-  var res = { repaid: [], penalized: false, nutrition: false, carry: carry, deferred: [] };
+  var res = { repaid: [], penalized: false, nutrition: false, missed: 0, carry: carry, deferred: [] };
   if(!child) return res;
   var nr = child.nutritionRules;
   if(nr && nr.enabled && mealLogsOn(childId, day).length){
@@ -2359,6 +2411,11 @@ function settleOneDay(childId, day, carry){
     } else if(applyNoLogPenalty(childId, day, false)){
       res.penalized = true;
     }
+  }
+  // v3.13.71：打卡项未打卡扣分（每天 24 点）
+  if(checklistMissItems(child, day).length){
+    if(ruleManualOn('checkmiss', day)) res.deferred.push('checkmiss');
+    else res.missed = applyChecklistMiss(childId, day, false);
   }
   return res;
 }
@@ -2387,9 +2444,11 @@ function handlePendingDays(childId, rule, days, doRun){
           rearmThresholds(childId);
         } else stats.none++;
       } else stats.na++;
-    } else {
+    } else if(rule === 'nolog'){
       if(dayHasMealRecord(childId, day)) stats.na++;
       else { applyNoLogPenalty(childId, day, true); stats.done++; }
+    } else if(rule === 'checkmiss'){
+      if(applyChecklistMiss(childId, day, true) > 0) stats.done++; else stats.na++;
     }
   });
   var pend = Object.assign({}, (dailyStateOf(childId) || {}).pending || {});
@@ -2424,6 +2483,7 @@ function settleChildDays(childId, summary, depth){
       res.repaid.forEach(function(x){ summary.repaidPts += x.points; summary.repaidMoney[x.currency] = (summary.repaidMoney[x.currency] || 0) + x.money; });
       if(res.penalized) summary.penalized++;
       if(res.nutrition) summary.nutrition++;
+      if(res.missed) summary.missed += res.missed;
       var patchDay = { settledThrough: day, repayCarry: res.carry };
       if(res.deferred.length){
         // 手动模式的规则：把这一天记进待处理清单（最多留最近 90 天）
@@ -2449,7 +2509,7 @@ var dailySettlementRunning = false;
 function runDailySettlement(){
   if(dailySettlementRunning) return Promise.resolve();
   dailySettlementRunning = true;
-  var summary = { repaidPts: 0, repaidMoney: {}, penalized: 0, nutrition: 0, deferred: 0, busy: false };
+  var summary = { repaidPts: 0, repaidMoney: {}, penalized: 0, nutrition: 0, missed: 0, deferred: 0, busy: false };
   var chain = Promise.resolve();
   (data.children || []).slice().forEach(function(c){ chain = chain.then(function(){ return settleChildDays(c.id, summary, 0); }); });
   return chain.catch(function(e){
@@ -2461,9 +2521,10 @@ function runDailySettlement(){
       var moneyText = Object.keys(summary.repaidMoney).map(function(code){ return currencySymbol(code) + fmtMoney(summary.repaidMoney[code]); }).join(' + ');
       toast(t('autoRepayToast', {points: fmtPts(summary.repaidPts), money: moneyText}));
     }
+    if(summary.missed > 0) setTimeout(function(){ toast(t('checklistMissToast', {n: summary.missed})); }, 3900);
     if(summary.penalized > 0) setTimeout(function(){ toast(t('noLogRuleToast')); }, 2600); // 错开，免得盖住同时出现的自动还款提示
     if(summary.deferred > 0) setTimeout(function(){ toast(t('pendingNotifyToast', {n: summary.deferred})); }, 5200); // 再错开一档
-    if(summary.repaidPts > 0 || summary.penalized > 0 || summary.nutrition > 0 || summary.deferred > 0) safeRender();
+    if(summary.repaidPts > 0 || summary.penalized > 0 || summary.nutrition > 0 || summary.missed > 0 || summary.deferred > 0) safeRender();
     if(summary.busy) scheduleAutoRepay(20000); // 另一台设备正在算，或者这次没算完：稍后再来
   });
 }
@@ -4534,6 +4595,15 @@ function renderBehaviorFormHtml(child){
       ) : '')+
       (pm==='checklist' ? '<div style="font-size:13px;color:var(--muted);margin:-6px 0 16px;line-height:1.5;">'+t('checklistHint')+'</div>' : '')+
       (pm==='checklist' ? (''+
+        '<div class="field"><label>'+t('checklistScoredLabel')+'</label>'+segmentedHtml('behavior-check-scored', '_', f.checkScored===false ? 'plain' : 'scored', [['scored',t('checklistScoredOn')],['plain',t('checklistScoredOff')]])+'</div>'+
+        (f.checkScored===false ? '' :
+          '<div class="field"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">'+
+            '<div><span style="font-size:12px;color:var(--muted);">'+t('checklistAddPtsLabel')+'</span><input type="number" step="0.1" min="0" id="mBehaviorCheckPts" value="'+esc(f.checkPts)+'" placeholder="0.1"></div>'+
+            '<div><span style="font-size:12px;color:var(--muted);">'+t('checklistMissPtsLabel')+'</span><input type="number" step="0.1" min="0" id="mBehaviorMissPts" value="'+esc(f.missPts)+'" placeholder="0"></div>'+
+          '</div></div>')+
+        '<div style="font-size:12px;color:var(--muted);margin:-8px 0 16px;line-height:1.5;">'+(f.checkScored===false ? t('checklistPlainHint') : t('checklistScoredHint'))+'</div>'
+      ) : '')+
+      (pm==='checklist' && f.checkScored!==false ? (''+
         '<button type="button" class="tap" data-act="toggle-behavior-weekend-item" style="display:flex;align-items:center;gap:8px;background:none;border:none;padding:0;margin:-6px 0 16px;cursor:pointer;text-align:left;">'+
           '<span style="width:22px;height:22px;border-radius:7px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex:none;'+(f.weekendItem?'background:var(--sky);border-color:var(--sky);color:#fff;':'')+'">'+(f.weekendItem?'✓':'')+'</span>'+
           '<span style="font-size:14px;font-weight:700;">'+t('checklistWeekendItemLabel')+'</span>'+
@@ -4724,16 +4794,9 @@ function renderSettingsScreen(){
       '</div>';
     }
 
-    body += '<div class="settings-row" style="margin-top:20px;"><div class="label">'+t('checklistBonusSectionTitle')+'</div></div>'+
-      '<div style="font-size:13px;color:var(--muted);margin:-4px 0 12px;line-height:1.5;">'+t('checklistBonusHint')+'</div>'+
-      '<div style="display:flex;gap:10px;margin-bottom:18px;">'+
-        '<div class="field" style="flex:1;margin-bottom:0;"><label>'+t('checklistWeekdayBonusLabel')+'</label><input type="number" step="0.1" min="0" id="mChecklistItemPts" value="'+esc(checklistItemPoints())+'"></div>'+
-        '<div class="field" style="flex:1;margin-bottom:0;"><label>'+t('checklistWeekendBonusLabel')+'</label><input type="number" step="0.1" min="0" id="mChecklistStackPts" value="'+esc(checklistStackPoints())+'"></div>'+
-      '</div>';
-
     body += '<div class="settings-row"><div class="label">'+t('dailyRulesSectionTitle')+'</div></div>'+
       '<div style="font-size:13px;color:var(--muted);margin:-4px 0 12px;line-height:1.5;">'+t('dailyRulesHint')+'</div>';
-    [['nutrition','dailyRuleNutritionName','dailyRuleNutritionDesc'], ['repay','dailyRuleRepayName','dailyRuleRepayDesc'], ['nolog','dailyRuleNologName','dailyRuleNologDesc']].forEach(function(r){
+    [['nutrition','dailyRuleNutritionName','dailyRuleNutritionDesc'], ['repay','dailyRuleRepayName','dailyRuleRepayDesc'], ['nolog','dailyRuleNologName','dailyRuleNologDesc'], ['checkmiss','dailyRuleCheckmissName','dailyRuleCheckmissDesc']].forEach(function(r){
       body += '<div style="margin-bottom:16px;"><div style="font-weight:700;margin-bottom:2px;">'+t(r[1])+'</div>'+
         '<div style="font-size:12px;color:var(--muted);margin-bottom:8px;line-height:1.5;">'+t(r[2])+'</div>'+
         segmentedHtml('set-daily-rule-mode', r[0], dailyRuleAuto(r[0]) ? 'auto' : 'manual', [['auto', t('dailyRuleAuto')], ['manual', t('dailyRuleManual')]])+'</div>';
@@ -4755,7 +4818,7 @@ function renderSettingsScreen(){
 
 /* ---------------- v3.13.64：待处理的每日规则（整页） ---------------- */
 function renderPendingRulesScreen(){
-  var ruleNames = { nutrition: t('dailyRuleNutritionName'), repay: t('dailyRuleRepayName'), nolog: t('dailyRuleNologName') };
+  var ruleNames = { nutrition: t('dailyRuleNutritionName'), repay: t('dailyRuleRepayName'), nolog: t('dailyRuleNologName'), checkmiss: t('dailyRuleCheckmissName') };
   var body = '<div style="font-size:13px;color:var(--muted);margin:4px 0 14px;line-height:1.5;">'+t('pendingHint')+'</div>';
   var any = false;
   (data.children || []).forEach(function(c){
@@ -4948,20 +5011,6 @@ function bindEvents(){
 
   var sci = document.getElementById('settingsRoomCodeInput');
   if(sci) sci.addEventListener('input', function(){ settingsRoomCodeDraft = sci.value; });
-
-  // v3.13.68：打卡加分规则的两个分值（每打卡一项加分 / 全勤后每项再叠加），改完只对之后的打卡生效
-  var itemPtsInp = document.getElementById('mChecklistItemPts');
-  if(itemPtsInp) itemPtsInp.addEventListener('change', function(){
-    if(!data.family) return;
-    data.family.checklistItemPoints = Math.round(Math.abs(Number(itemPtsInp.value)) * 100) / 100 || 0;
-    persistFamily();
-  });
-  var stackPtsInp = document.getElementById('mChecklistStackPts');
-  if(stackPtsInp) stackPtsInp.addEventListener('change', function(){
-    if(!data.family) return;
-    data.family.checklistStackBonus = Math.round(Math.abs(Number(stackPtsInp.value)) * 100) / 100 || 0;
-    persistFamily();
-  });
 
   document.querySelectorAll('[data-act="draft-parent-name"]').forEach(function(inp){
     inp.addEventListener('input', function(){
@@ -5771,7 +5820,7 @@ function handleAction(act, id, value, el){
   else if(act==='settle-nutrition'){ settleNutritionToday(id); toast(t('nutritionSettledToast')); render(); }
 
   else if(act==='open-point-items' || act==='open-manage-behaviors'){ behaviorForm=null; confirmDeleteBehaviorId=null; manageBehaviorsSubFilter='all'; selectedRangeBehaviorId=null; pushScreen({type:'pointItems', childId:id, filter:(act==='open-point-items' && value) ? value : 'all'}); }
-  else if(act==='open-add-behavior-form'){ behaviorForm = {name:'', icon:'', category:'', sign:(function(){ var sc=currentScreen(); return (sc && sc.filter==='penalty') ? 'penalty' : 'reward'; })(), pointsMode:(function(){ var sc2=currentScreen(); return (sc2 && sc2.filter==='checklist') ? 'checklist' : 'fixed'; })(), abs:'', rangeMin:'', rangeMax:'', escalate:false, growthDays:14, weekendItem:false}; render(); }
+  else if(act==='open-add-behavior-form'){ behaviorForm = {name:'', icon:'', category:'', sign:(function(){ var sc=currentScreen(); return (sc && sc.filter==='penalty') ? 'penalty' : 'reward'; })(), pointsMode:(function(){ var sc2=currentScreen(); return (sc2 && sc2.filter==='checklist') ? 'checklist' : 'fixed'; })(), abs:'', rangeMin:'', rangeMax:'', escalate:false, growthDays:14, weekendItem:false, checkScored:true, checkPts:String(checklistItemPoints()), missPts:'0'}; render(); }
   else if(act==='edit-behavior'){
     var scrB = currentScreen();
     var b = scrB ? behaviorById(scrB.childId, id) : null;
@@ -5786,14 +5835,15 @@ function handleAction(act, id, value, el){
         var hiAbs = Math.max(Math.abs(b.pointsMin), Math.abs(b.pointsMax));
         behaviorForm = {id:b.id, name:b.name, icon:b.icon, category:b.category, sign: isPenaltyB?'penalty':'reward', pointsMode:'range', abs:'', rangeMin: loAbs, rangeMax: hiAbs, escalate:false, growthDays:14};
       } else if(bMode==='checklist'){
-        behaviorForm = {id:b.id, name:b.name, icon:b.icon, category:b.category, sign:'reward', pointsMode:'checklist', abs:'', rangeMin:'', rangeMax:'', escalate:false, growthDays:14, weekendItem: !!b.weekendItem};
+        behaviorForm = {id:b.id, name:b.name, icon:b.icon, category:b.category, sign:'reward', pointsMode:'checklist', abs:'', rangeMin:'', rangeMax:'', escalate:false, growthDays:14, weekendItem: !!b.weekendItem, checkScored: b.checkScored !== false, checkPts: String(b.checkPoints != null ? b.checkPoints : checklistItemPoints()), missPts: String(b.missPenalty || 0)};
       } else {
         behaviorForm = {id:b.id, name:b.name, icon:b.icon, category:b.category, sign: b.points>=0?'reward':'penalty', pointsMode:'fixed', abs: Math.abs(b.points), rangeMin:'', rangeMax:'', escalate: !!b.escalate, growthDays: b.growthDays || 14};
       }
     }
     render();
   }
-  else if(act==='toggle-behavior-weekend-item'){ if(behaviorForm) behaviorForm.weekendItem = !behaviorForm.weekendItem; render(); }
+  else if(act==='toggle-behavior-weekend-item'){ if(behaviorForm){ syncBehaviorFormDraft(); behaviorForm.weekendItem = !behaviorForm.weekendItem; } render(); }
+  else if(act==='behavior-check-scored'){ if(behaviorForm){ syncBehaviorFormDraft(); behaviorForm.checkScored = (value === 'scored'); } render(); }
   else if(act==='cancel-behavior-form'){ behaviorForm=null; render(); }
   else if(act==='behavior-sign'){ if(behaviorForm) behaviorForm.sign=value; render(); }
   else if(act==='behavior-points-mode'){ if(behaviorForm) behaviorForm.pointsMode=value; render(); }
@@ -5927,6 +5977,14 @@ function addGrowthRecord(childId, kind){
   render();
 }
 
+// 点分段按钮/勾选框会重绘表单：先把已经填的名称、图标、分值存进草稿，免得丢
+function syncBehaviorFormDraft(){
+  if(!behaviorForm) return;
+  [['name','mBehaviorName'],['icon','mBehaviorIcon'],['checkPts','mBehaviorCheckPts'],['missPts','mBehaviorMissPts']].forEach(function(x){
+    var el = document.getElementById(x[1]);
+    if(el) behaviorForm[x[0]] = el.value;
+  });
+}
 function saveBehavior(childId){
   var child = childById(childId);
   if(!child) return;
@@ -5945,6 +6003,14 @@ function saveBehavior(childId){
     fields.points = 0;
     fields.escalate = false;
     fields.weekendItem = !!behaviorForm.weekendItem;
+    fields.checkScored = behaviorForm.checkScored !== false;
+    if(fields.checkScored){
+      var cpEl = document.getElementById('mBehaviorCheckPts'), mpEl = document.getElementById('mBehaviorMissPts');
+      var cpV = cpEl ? Math.abs(Number(cpEl.value)) : NaN;
+      fields.checkPoints = (cpEl && String(cpEl.value).trim() !== '' && !isNaN(cpV)) ? Math.round(cpV*100)/100 : checklistItemPoints();
+      var mpV = mpEl ? Math.abs(Number(mpEl.value)) : 0;
+      fields.missPenalty = isNaN(mpV) ? 0 : Math.round(mpV*100)/100;
+    }
   } else if(pm==='range'){
     var minEl = document.getElementById('mBehaviorRangeMin');
     var maxEl = document.getElementById('mBehaviorRangeMax');
@@ -5971,22 +6037,35 @@ function saveBehavior(childId){
     var b = child.behaviors.find(function(x){ return x.id===behaviorForm.id; });
     if(b){
       b.name=fields.name; b.icon=fields.icon; b.category=fields.category; b.pointsMode=fields.pointsMode;
+      var oldMissPen = Number(b.missPenalty) || 0, oldMissFrom = b.missPenaltyFrom;
       delete b.points; delete b.pointsMin; delete b.pointsMax; delete b.growthDays; delete b.weekendItem;
+      delete b.checkScored; delete b.checkPoints; delete b.missPenalty; delete b.missPenaltyFrom;
       if(pm==='range'){ b.pointsMin=fields.pointsMin; b.pointsMax=fields.pointsMax; b.escalate=false; }
-      else if(pm==='checklist'){ b.points=fields.points; b.escalate=false; b.weekendItem=fields.weekendItem; }
+      else if(pm==='checklist'){
+        b.points=fields.points; b.escalate=false; b.weekendItem=fields.weekendItem; b.checkScored=fields.checkScored;
+        if(fields.checkScored){
+          b.checkPoints = fields.checkPoints; b.missPenalty = fields.missPenalty;
+          // 扣分值只从设置（或改动）当天起生效，不追溯以前的日子
+          if(fields.missPenalty > 0) b.missPenaltyFrom = (fields.missPenalty === oldMissPen && oldMissFrom) ? oldMissFrom : todayStr();
+        }
+      }
       else { b.points=fields.points; b.escalate=fields.escalate; if(fields.escalate) b.growthDays=fields.growthDays; }
     }
     toast(t('behaviorSavedToast'));
   } else {
     var newB = {id:uid(), name:fields.name, icon:fields.icon, category:fields.category, pointsMode:fields.pointsMode, escalate: fields.escalate||false};
     if(pm==='range'){ newB.pointsMin=fields.pointsMin; newB.pointsMax=fields.pointsMax; }
-    else if(pm==='checklist'){ newB.points=fields.points; newB.weekendItem=fields.weekendItem; }
+    else if(pm==='checklist'){
+      newB.points=fields.points; newB.weekendItem=fields.weekendItem; newB.checkScored=fields.checkScored;
+      if(fields.checkScored){ newB.checkPoints=fields.checkPoints; newB.missPenalty=fields.missPenalty; if(fields.missPenalty > 0) newB.missPenaltyFrom = todayStr(); }
+    }
     else { newB.points=fields.points; if(fields.escalate) newB.growthDays=fields.growthDays; }
     child.behaviors.push(newB);
     toast(t('behaviorAddedToast'));
   }
   persistEntity('children', child);
   behaviorForm = null;
+  if(pm==='checklist') evaluateChecklistBonus(childId); // 改了分值/计分方式：今天已经打的卡和全勤奖按新设置对齐
   render();
 }
 

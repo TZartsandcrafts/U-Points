@@ -2,6 +2,8 @@
 // 简单的"离线优先"缓存：把 index.html 本体缓存下来，
 // 这样即使没有网络，重新打开 PWA 也能正常显示（数据仍在 localStorage 里，不受影响）。
 //
+// v3.13.71 更新：打卡项改成"打卡加分、未打卡每天24点自动扣分"，每项可选加减分/只打卡，设置放进打卡项编辑页，未打卡扣分纳入每日规则的自动/手动（逻辑都在 index.html 里，这里只升缓存版本号）。
+//
 // v3.13.70 更新：所有输入框点开即全选，点开表单/浮窗自动聚焦并弹出键盘（逻辑都在 index.html 里，这里只升缓存版本号）。
 //
 // v3.13.69 更新："调整初始积分"改成直接把当前积分改为输入值（逻辑都在 index.html 里，这里只升缓存版本号）。
@@ -74,7 +76,7 @@
 // "改"这条流水的功能，家长也一样不能改，只能删了重记。汇率设置、限时优惠、货币
 // 互转、调整初始金额这几项账户管理功能，仍然只有家长能看到。
 var CACHE_PREFIX = 'u-points-cache-';
-var CACHE_NAME = CACHE_PREFIX + 'v3.13.70';
+var CACHE_NAME = CACHE_PREFIX + 'v3.13.71';
 var APP_SHELL = ['./', './index.html'];
 
 self.addEventListener('install', function(event){
